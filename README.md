@@ -154,6 +154,14 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### 2026
 
+- (*bioRxiv'26*) **Forecasting Human Sleep Dynamics with a Latent-State Framework**
+  [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.11.23.768504v1)]
+  **Metadata:** `State: Physiology` · `Dynamics: Temporal` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>An EEG epoch encoder and Transformer sequence predictor map 30 minutes of EEG tokens to a two-dimensional latent sleep state and forecast the next 10 minutes in one parallel pass. Across 5,419 SHHS participants it reaches 72.11% four-class accuracy overall and 90.71% in the lowest predicted-risk decile, transfers without training to 943 PhysioNet participants at 70.32%, and uses feature perturbations to rank candidate intervention windows; evaluation is retrospective, perturbation sensitivity is model-based rather than a causal intervention effect, and no prospective stimulation trial is reported.</p>
+  </details>
+
 - (*arXiv'26*) **Beyond Pose Control: Anatomically Consistent Ultrasound Video Generation**
   [[📝 Paper](https://arxiv.org/abs/2611.34622)]
   **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view + Action-conditioned` · `Capability: Simulate` · `Assets: Paper only`
@@ -1650,6 +1658,9 @@ The labels describe demonstrated method capabilities, not claims inferred from a
   [[📝 Paper](https://arxiv.org/abs/2512.00306)]
 
 ### Longitudinal EHR and Clinical Trajectories
+
+- (*bioRxiv'26*) **Forecasting Human Sleep Dynamics with a Latent-State Framework**
+  [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.11.23.768504v1)]
 
 - (*IEEE TBME'26*) **InterGenEHR+: An Interactive Framework for Natural Language-Conditioned Generation of Longitudinal Patient Trajectories**
   [[📝 Paper](https://arxiv.org/abs/2611.33788)] [[🌐 Project](https://panxulab.github.io/InterGenEHR/)]
