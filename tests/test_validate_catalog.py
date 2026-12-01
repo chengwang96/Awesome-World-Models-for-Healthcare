@@ -64,8 +64,12 @@ class CatalogValidatorTests(unittest.TestCase):
         marker = "## 🧭 By Topic"
         before, topics = README_TEXT.split(marker, 1)
         first_topic = CatalogValidator.entries(topics)[0]
-        topics = topics.replace(first_topic.title, "Altered Topic Title", 1)
-        errors = self.validate(before + marker + topics)
+        altered_block = first_topic.block.replace(
+            first_topic.title, "Altered Topic Title", 1
+        )
+        altered = topics.replace(first_topic.block, altered_block, 1)
+        extra = "\n- (*arXiv'26*) **Extra Topic Title**\n  [[📝 Paper](https://example.com)]\n"
+        errors = self.validate(before + extra + marker + altered)
         self.assertTrue(any("missing from By Topic" in error for error in errors))
         self.assertTrue(any("missing from main list" in error for error in errors))
 

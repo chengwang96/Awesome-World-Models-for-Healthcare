@@ -154,6 +154,46 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### 2026
 
+- (*arXiv'26*) **From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling**
+  [[📝 Paper](https://arxiv.org/abs/2611.39936)] [[🌐 Project](https://GenerativeIntelligence-HITSZ.github.io/SurgReact/)]
+  **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>SurgReact forecasts future instrument keypoints and pointmaps from visual history and planned robot actions, then learns an instrument-conditioned tissue-reaction field that refines future scene coordinates before guiding video synthesis. Across 29 Open-H phantom and ex vivo subsets it improves geometry and interaction fidelity over six surgical world-model baselines, supports four-chunk autoregressive rollouts to 21.33 s, and generated data improve downstream policy success; evaluation is limited to phantom and ex vivo recordings without patient outcomes or closed-loop clinical deployment.</p>
+  </details>
+
+- (*arXiv'26*) **ColonoWorld: Camera-Controlled Full-Procedure Colonoscopy Video Generation**
+  [[📝 Paper](https://arxiv.org/abs/2611.30372)] [[💻 Code](https://github.com/AIDASLab/ColonoWorld)] [[🌐 Project](https://aidaslab.github.io/ColonoWorld/)]
+  **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Action-conditioned` · `Capability: Simulate` · `Assets: Code + Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A Cosmos-based video world model conditions each generated frame on a commanded fisheye camera trajectory and a rendered 3D colon tube, chaining 189-frame chunks into a cecum-to-rectum procedure while placing polyps, instruments, snares, irrigation, and narrow-band imaging at specified times. On 22 held-out REAL-Colon clips it reduces camera-trajectory error by 32% and FVD by 29%, and six synthetic colon shapes test unseen full-procedure generation; the tube is a coarse anatomical proxy, evaluation uses trajectories recovered from retrospective videos, and no autonomous navigation or patient safety outcome is tested.</p>
+  </details>
+
+- (*arXiv'26*) **SonoAtlasWorld: Anatomy-Grounded Ultrasound World Models for Wide-Range Scanning**
+  [[📝 Paper](https://arxiv.org/abs/2611.26867)] [[🌐 Project](https://sonoatlasworld.github.io/SonoAtlasWorld/)]
+  **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view + Action-conditioned` · `Capability: Simulate` · `Assets: Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A persistent CT-derived 3D anatomical asset serves as the scan state, with probe actions selecting cross-sections and acoustic visibility for a causal conditional video generator trained on clinical ultrasound. On 40 held-out volumes it improves anatomy-following indices over action- and geometry-conditioned baselines, sustains repeated 40-cycle rollouts with 3.46× less brightness drift, and its generated demonstrations raise simulated key-plane acquisition success on unseen anatomies from 48.2% to 81.2%; static assets omit probe-induced deformation, and policy validation remains in simulation without physical-robot transfer.</p>
+  </details>
+
+- (*arXiv'26*) **PhysCARD: Physics-Grounded Reaction-Diffusion Learning for Long-Horizon Electrophysiology Simulation in Cardiac Digital Twins**
+  [[📝 Paper](https://arxiv.org/abs/2611.39819)]
+  **Metadata:** `State: Physiology` · `Dynamics: Temporal + Mechanistic` · `Capability: Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>An operator-split graph surrogate learns a rest-anchored cellular excitation-recovery operator and a physics-encoded diffusion operator, then composes them autoregressively to simulate trans-membrane potential across patient-specific biventricular meshes. On MRI-derived post-infarction meshes it reduces long-horizon rollout RMSE to 4.52 mV with 1.23/3.71 ms activation and repolarization errors, and generalizes to an unseen mesh above one million nodes at up to 168× openCARP speedup; ground truth and pacing experiments remain simulation-based, with no prospective patient or arrhythmia-treatment validation.</p>
+  </details>
+
+- (*arXiv'26*) **SurgGenesis: A Generative Surgical World Model for Future-Aware Surgical Understanding**
+  [[📝 Paper](https://arxiv.org/abs/2611.32054)] [[💻 Code](https://github.com/Zh-Qr/SurgGenesis)] [[🌐 Project](https://zh-qr.github.io/SurgGenesis/)]
+  **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code + Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A WAN2.2 video diffusion model is progressively adapted to surgical domains and conditions latent future states on observed endoscopic context plus a structured procedure-phase and instrument–verb–target prompt. On Cholec80/T50/Track20 it lowers the prediction gap to real futures and improves 1–5 s frame RMSE and FVD, while generated long-tail clips improve segmentation, triplet recognition, and 3D reconstruction; the action condition is textual rather than kinematic, evaluation is retrospective on public laparoscopic datasets, and downstream gains do not establish clinical utility.</p>
+  </details>
+
 - (*bioRxiv'26*) **Forecasting Human Sleep Dynamics with a Latent-State Framework**
   [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.11.23.768504v1)]
   **Metadata:** `State: Physiology` · `Dynamics: Temporal` · `Capability: Forecast + Simulate` · `Assets: Paper only`
@@ -1454,6 +1494,15 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### Medical Imaging and Radiology
 
+- (*arXiv'26*) **ColonoWorld: Camera-Controlled Full-Procedure Colonoscopy Video Generation**
+  [[📝 Paper](https://arxiv.org/abs/2611.30372)] [[💻 Code](https://github.com/AIDASLab/ColonoWorld)] [[🌐 Project](https://aidaslab.github.io/ColonoWorld/)]
+
+- (*arXiv'26*) **SonoAtlasWorld: Anatomy-Grounded Ultrasound World Models for Wide-Range Scanning**
+  [[📝 Paper](https://arxiv.org/abs/2611.26867)] [[🌐 Project](https://sonoatlasworld.github.io/SonoAtlasWorld/)]
+
+- (*arXiv'26*) **PhysCARD: Physics-Grounded Reaction-Diffusion Learning for Long-Horizon Electrophysiology Simulation in Cardiac Digital Twins**
+  [[📝 Paper](https://arxiv.org/abs/2611.39819)]
+
 - (*arXiv'26*) **Beyond Pose Control: Anatomically Consistent Ultrasound Video Generation**
   [[📝 Paper](https://arxiv.org/abs/2611.34622)]
 
@@ -1920,6 +1969,18 @@ The labels describe demonstrated method capabilities, not claims inferred from a
   [[📝 Paper](https://arxiv.org/abs/2510.24654)]
 
 ### Surgical Simulation and Embodied Healthcare
+
+- (*arXiv'26*) **From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling**
+  [[📝 Paper](https://arxiv.org/abs/2611.39936)] [[🌐 Project](https://GenerativeIntelligence-HITSZ.github.io/SurgReact/)]
+
+- (*arXiv'26*) **ColonoWorld: Camera-Controlled Full-Procedure Colonoscopy Video Generation**
+  [[📝 Paper](https://arxiv.org/abs/2611.30372)] [[💻 Code](https://github.com/AIDASLab/ColonoWorld)] [[🌐 Project](https://aidaslab.github.io/ColonoWorld/)]
+
+- (*arXiv'26*) **SonoAtlasWorld: Anatomy-Grounded Ultrasound World Models for Wide-Range Scanning**
+  [[📝 Paper](https://arxiv.org/abs/2611.26867)] [[🌐 Project](https://sonoatlasworld.github.io/SonoAtlasWorld/)]
+
+- (*arXiv'26*) **SurgGenesis: A Generative Surgical World Model for Future-Aware Surgical Understanding**
+  [[📝 Paper](https://arxiv.org/abs/2611.32054)] [[💻 Code](https://github.com/Zh-Qr/SurgGenesis)] [[🌐 Project](https://zh-qr.github.io/SurgGenesis/)]
 
 - (*arXiv'26*) **KineState-SWAM: A Surgical World Action Model with Explicit Kinematics and Causal Interaction Dynamics**
   [[📝 Paper](https://arxiv.org/abs/2611.28871)]
