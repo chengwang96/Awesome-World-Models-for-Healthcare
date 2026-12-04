@@ -154,6 +154,30 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### 2026
 
+- (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
+  [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A dual-branch JEPA-style clinical world model learns future latent patient states conditioned on timestamped history, elapsed time, treatment actions, and textual disease context, then decodes latent states into observable clinical feedback. In MIMIC-IV hospital and ICU scenarios it supports physiological forecasting, clinical-consistency checks, and closed-loop physician-agent interaction; evaluation is retrospective and single-source, and preliminary outcome-reward RL showed instability including higher failure/death rates, so it is not validated as a safe treatment policy.</p>
+  </details>
+
+- (*arXiv'26*) **Poetics: A Unified Training Framework for Generative Patient Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.01795)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A Qwen3-14B-based autoregressive patient model is trained across state completion, future prediction, and evidence updating, then aligned to emit joint multi-scenario laboratory panels and optimized with GRPO against proper scoring rules. On held-out UK Biobank participants it reaches 365-day macro AUROC 0.8315 versus 0.8156 for histogram gradient boosting, and on 512 external MIMIC-IV patients it reduces same-visit panel-completion CRPS by 0.0570; 90% interval coverage is only 43.78%, treatment-conditioned transitions remain a proposed extension, and no code is released.</p>
+  </details>
+
+- (*arXiv'26*) **PedsFM: Learning Pediatric Trajectories at Native Physiological Resolution with a Hybrid Discrete-Continuous Architecture**
+  [[📝 Paper](https://arxiv.org/abs/2611.40221)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A decoder-only generative model jointly represents discrete clinical events and continuous physiological values through separate embeddings and dual prediction heads, learning transitions from a 65,228-hospitalization PICU training corpus across three U.S. hospitals. Ten-sample autoregressive rollouts from the first 12 hours reproduce the next 12 hours of vital signs better than carry-forward for most variables on a 7,682-hospitalization held-out set, and medication conditioning shows coherent shifts for two drug–vital pairs; evaluation covers only these three hospitals, the authors provide no public data or code link, and treatment effects are not causally identified.</p>
+  </details>
+
 - (*arXiv'26*) **From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling**
   [[📝 Paper](https://arxiv.org/abs/2611.39936)] [[🌐 Project](https://GenerativeIntelligence-HITSZ.github.io/SurgReact/)]
   **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Project`
@@ -1708,6 +1732,15 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### Longitudinal EHR and Clinical Trajectories
 
+- (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
+  [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
+
+- (*arXiv'26*) **Poetics: A Unified Training Framework for Generative Patient Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.01795)]
+
+- (*arXiv'26*) **PedsFM: Learning Pediatric Trajectories at Native Physiological Resolution with a Hybrid Discrete-Continuous Architecture**
+  [[📝 Paper](https://arxiv.org/abs/2611.40221)]
+
 - (*bioRxiv'26*) **Forecasting Human Sleep Dynamics with a Latent-State Framework**
   [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.11.23.768504v1)]
 
@@ -1835,6 +1868,9 @@ The labels describe demonstrated method capabilities, not claims inferred from a
   [[📝 Paper](https://arxiv.org/abs/2508.12104)]
 
 ### Treatment Planning and Clinical Decision Support
+
+- (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
+  [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
 
 - (*arXiv'26*) **TWICE: Toward a digital twin of ICU patients with a generative event model for forecasting trajectories and simulating treatment response**
   [[📝 Paper](https://arxiv.org/abs/2611.27028)]
