@@ -154,6 +154,22 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 
 ### 2026
 
+- (*arXiv'26*) **VESALIUS: A Generalist World Model of Human Anatomy from Sparse Medical Observations**
+  [[📝 Paper](https://arxiv.org/abs/2612.04833)] [[🌐 Project](https://vesalius.pai-healthcare.com)]
+  **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view + Temporal` · `Capability: Forecast + Simulate` · `Assets: Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Encodes 1–24 spatially located slices with their acquisition geometry into patient-specific anatomical-state tokens, then decodes arbitrary held-out planes, segmentations, per-pixel uncertainty, and time-indexed frames within cine sequences. Pretrained on 918,998 single-acquisition records and 60,302 multi-examination sets across 547 datasets, it wins all 118 sparse-input comparisons, estimates left-ventricular ejection fraction within 2.47 points from three cine views, and guides two extra slices that cut volume error by up to 56%; the selection study is retrospective, pathology validation uses an automated detector rather than readers, and cross-examination progression rollout remains proposed rather than evaluated.</p>
+  </details>
+
+- (*arXiv'26*) **GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction**
+  [[📝 Paper](https://arxiv.org/abs/2612.05724)] [[💻 Code](https://github.com/danielemolino/GeXCo)]
+  **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view` · `Capability: Simulate` · `Assets: Code`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A self-supervised JEPA world model learns to predict the same patient's thoracic representation under a different radiographic viewing angle, and its geometry-aware features condition a rectified-flow denoiser that reconstructs a 3D CT volume from two orthogonal chest views. On CT-RATE it improves Fréchet Radiomic Distance by 16%, anatomical Dice by 12.5%, and mAP by 8% while remaining within 0.5 dB volumetric PSNR of the best competitor, with consistent gains on the LIDC-IDRI and RadChestCT CT-derived benchmarks; training and evaluation use synthetic DRRs or CT-derived projections rather than acquired radiographs, focal lesions are often below projection contrast, and reconstructed pathology is not clinically validated.</p>
+  </details>
+
 - (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
   [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
   **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
@@ -1517,6 +1533,12 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 > A complementary topic-wise view.
 
 ### Medical Imaging and Radiology
+
+- (*arXiv'26*) **VESALIUS: A Generalist World Model of Human Anatomy from Sparse Medical Observations**
+  [[📝 Paper](https://arxiv.org/abs/2612.04833)] [[🌐 Project](https://vesalius.pai-healthcare.com)]
+
+- (*arXiv'26*) **GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction**
+  [[📝 Paper](https://arxiv.org/abs/2612.05724)] [[💻 Code](https://github.com/danielemolino/GeXCo)]
 
 - (*arXiv'26*) **ColonoWorld: Camera-Controlled Full-Procedure Colonoscopy Video Generation**
   [[📝 Paper](https://arxiv.org/abs/2611.30372)] [[💻 Code](https://github.com/AIDASLab/ColonoWorld)] [[🌐 Project](https://aidaslab.github.io/ColonoWorld/)]
