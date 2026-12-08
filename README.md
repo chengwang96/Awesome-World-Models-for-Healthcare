@@ -69,12 +69,21 @@ The labels describe demonstrated method capabilities, not claims inferred from a
 ## 📌 Contents
 
 - [Scope and Taxonomy](#-scope)
+- [Monthly Reports](docs/monthly-reports/)
 - [Survey Papers](#-survey-papers)
 - [World Model Papers](#-world-model-papers)
 - [By Topic](#-by-topic)
 - [Resources](#resources)
 - [Special Issues / Calls](#-special-issues--calls)
 - [Project Information](#project-information)
+
+---
+
+## 🗓️ Monthly Reports
+
+Editorial reviews of papers added to the catalog in each month, with evidence ratings and a full additions index.
+
+- **November 2026**: 60 additions, 12 selected · [Review](docs/monthly-reports/2026-11/monthly-review-en.pdf) · [All 60](docs/monthly-reports/2026-11/november-index.pdf)
 
 ---
 
