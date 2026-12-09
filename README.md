@@ -20,55 +20,25 @@ A curated list of papers and open-source resources on **world models for healthc
 
 <a id="-scope"></a>
 
-## 🎯 Scope and Taxonomy
+## 🎯 Scope
 
-A **world model** learns the dynamics of an environment so that an agent can predict future states, simulate interventions, and plan actions without interacting with the real system. Classic examples include Ha & Schmidhuber (2018), Dreamer (Hafner et al., 2020), and JEPA (LeCun, 2022).
+A **world model** learns the dynamics of an environment so that an agent can predict future states, simulate interventions, and plan actions without interacting with the real system. This catalog collects papers that apply world models, or equivalent learned dynamics models, to:
 
-We collect papers that apply world models (or equivalent learned dynamics/simulation models) to:
+- **Medical imaging and radiology**
+- **Surgical simulation and robotics**
+- **Clinical decision support and treatment planning**
+- **Longitudinal EHR and patient trajectories**
+- **Computational biology and drug discovery**
+- **Epidemiology and public health**
 
-- **Medical imaging**: radiology, ultrasound, ophthalmology, pathology, contrast kinetics
-- **Surgical simulation & robotics**: video-based prediction, action-conditioned surgical models, robot policy learning
-- **Clinical decision support & treatment planning**: disease trajectory simulation, tumor evolution, counterfactual patient timelines
-- **Longitudinal EHR & patient trajectories**: next-visit prediction, clinical event modeling, synthetic patient generation
-- **Computational biology & drug discovery**: cellular dynamics, transcriptome modeling, protein folding, drug response
-- **Epidemiology & public health**: disease spread modeling, policy intervention simulation
-
-### Strict Inclusion Criteria
-
-Papers in the main list must satisfy **all** of the following criteria. Calling a method a "world model," "digital twin," or "world modeling" is not sufficient by itself.
-
-| Criterion | Required evidence |
-|---|---|
-| **Medical grounding** | The modeled system and evaluated task are directly biomedical, clinical, or healthcare-related. |
-| **State** | The method represents a patient, organ, cell, molecule, procedure, population, or medical environment state. |
-| **Dynamics** | It learns an executable model of state evolution across time, space, procedure steps, views, or interventions. This includes learned transitions, data-driven discovery of dynamical structure, and learned surrogate, residual, or closure components that generate evolving states or state distributions. |
-| **Operational rollout** | The learned model is used for future-state prediction, simulation, counterfactual intervention, planning, or control, rather than only as a pretraining objective or a source of static features. |
-| **Implemented evidence** | The paper implements and evaluates the learned state-evolution model or its use in an operational rollout, rather than only proposing a concept or benchmark. |
-
-Learning-based surrogates trained on mechanistic simulations can qualify. Direct prediction of a future trajectory or post-intervention state can also qualify; autoregressive or multi-step rollout is not mandatory. In either case, evaluation must concern the modeled state evolution or its operational use, not merely a separate classifier or representation probe.
-
-Fixed mechanistic ODE/PDE, agent-based, or discrete-event simulation does not qualify by itself. Parameter calibration, initial-state or hidden-state inversion, differentiable numerical solvers, downstream classification, policy learning, and optimization of a scalar plan score are insufficient unless a learned state-evolution component also meets the criteria above.
-
-Action conditioning is not mandatory for autonomous physiological processes such as disease progression or cardiac motion. However, a paper claiming intervention, treatment, or control capability must model how actions change subsequent states. Action-conditioned predictions and in-model planning do not by themselves establish causal treatment effects or clinical benefit.
-
-### 🧬 Taxonomy
-
-Each main-list paper carries compact, controlled metadata so that methods with comparable modeled states and capabilities are easy to find.
-
-| Field | Values | Meaning |
-|---|---|---|
-| **State** | `Patient`, `Physiology`, `Anatomy`, `Medical image`, `Procedure/Robot`, `Clinical workflow`, `Cell`, `Molecule`, `Population` | The primary medical or biological state advanced by the model. |
-| **Dynamics** | `Temporal`, `Action-conditioned`, `Mechanistic`, `Spatial/view`, `Event sequence` | The transition structure implemented by the method. Multiple values may apply. |
-| **Capability** | `Forecast`, `Simulate`, `Counterfactual`, `Plan`, `Control` | What the model's rollouts are used to accomplish. |
-| **Assets** | `Code`, `Weights`, `Project`, `Paper only` | Public implementation or project resources linked by the paper entry. |
-
-The labels describe demonstrated method capabilities, not claims inferred from a paper title. `Mechanistic` denotes physical or biological structure within an otherwise qualifying learned model, including physics-informed surrogates and hybrid dynamics; it does not independently establish eligibility.
+The main list includes work that represents a medical state, learns an executable state transition, and evaluates a rollout, simulation, counterfactual, plan, or control signal. Papers that only call themselves a world model or digital twin are not included without implemented evidence. Full criteria and metadata definitions appear at the end of this document.
 
 ---
 
 ## 📌 Contents
 
-- [Scope and Taxonomy](#-scope)
+- [Scope](#-scope)
+- [Inclusion Criteria and Taxonomy](#inclusion-criteria)
 - [Monthly Reports](docs/monthly-reports/)
 - [Survey Papers](#-survey-papers)
 - [World Model Papers](#-world-model-papers)
@@ -2214,6 +2184,41 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 - **IEEE Transactions on Medical Imaging Special Issue on Large Multimodal & World Models in Medical Imaging**
   [[🌐 Call](https://ieeetmi.org/special-issue-world-model/)]
+
+---
+
+<a id="inclusion-criteria"></a>
+
+## 📐 Inclusion Criteria
+
+Papers in the main list must satisfy **all** of the following criteria. Calling a method a "world model," "digital twin," or "world modeling" is not sufficient by itself.
+
+| Criterion | Required evidence |
+|---|---|
+| **Medical grounding** | The modeled system and evaluated task are directly biomedical, clinical, or healthcare-related. |
+| **State** | The method represents a patient, organ, cell, molecule, procedure, population, or medical environment state. |
+| **Dynamics** | It learns an executable model of state evolution across time, space, procedure steps, views, or interventions. This includes learned transitions, data-driven discovery of dynamical structure, and learned surrogate, residual, or closure components that generate evolving states or state distributions. |
+| **Operational rollout** | The learned model is used for future-state prediction, simulation, counterfactual intervention, planning, or control, rather than only as a pretraining objective or a source of static features. |
+| **Implemented evidence** | The paper implements and evaluates the learned state-evolution model or its use in an operational rollout, rather than only proposing a concept or benchmark. |
+
+Learning-based surrogates trained on mechanistic simulations can qualify. Direct prediction of a future trajectory or post-intervention state can also qualify; autoregressive or multi-step rollout is not mandatory. In either case, evaluation must concern the modeled state evolution or its operational use, not merely a separate classifier or representation probe.
+
+Fixed mechanistic ODE/PDE, agent-based, or discrete-event simulation does not qualify by itself. Parameter calibration, initial-state or hidden-state inversion, differentiable numerical solvers, downstream classification, policy learning, and optimization of a scalar plan score are insufficient unless a learned state-evolution component also meets the criteria above.
+
+Action conditioning is not mandatory for autonomous physiological processes such as disease progression or cardiac motion. However, a paper claiming intervention, treatment, or control capability must model how actions change subsequent states. Action-conditioned predictions and in-model planning do not by themselves establish causal treatment effects or clinical benefit.
+
+### 🧬 Taxonomy
+
+Each main-list paper carries compact, controlled metadata so that methods with comparable modeled states and capabilities are easy to find.
+
+| Field | Values | Meaning |
+|---|---|---|
+| **State** | `Patient`, `Physiology`, `Anatomy`, `Medical image`, `Procedure/Robot`, `Clinical workflow`, `Cell`, `Molecule`, `Population` | The primary medical or biological state advanced by the model. |
+| **Dynamics** | `Temporal`, `Action-conditioned`, `Mechanistic`, `Spatial/view`, `Event sequence` | The transition structure implemented by the method. Multiple values may apply. |
+| **Capability** | `Forecast`, `Simulate`, `Counterfactual`, `Plan`, `Control` | What the model's rollouts are used to accomplish. |
+| **Assets** | `Code`, `Weights`, `Project`, `Paper only` | Public implementation or project resources linked by the paper entry. |
+
+The labels describe demonstrated method capabilities, not claims inferred from a paper title. `Mechanistic` denotes physical or biological structure within an otherwise qualifying learned model, including physics-informed surrogates and hybrid dynamics; it does not independently establish eligibility.
 
 ---
 
