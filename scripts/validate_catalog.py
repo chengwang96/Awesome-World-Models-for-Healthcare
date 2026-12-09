@@ -87,6 +87,17 @@ class CatalogValidator:
             return ""
         return self.text[start_index + len(start) : end_index]
 
+    def section_until_next_heading(self, start: str, level: str) -> str:
+        """Return a section up to the next heading at or above the given level."""
+        start_index = self.text.find(start)
+        if start_index < 0:
+            self.error(f"Missing section heading: {start}")
+            return ""
+        body_start = start_index + len(start)
+        match = re.search(rf"^#{1,{len(level)}} ", self.text[body_start:], re.MULTILINE)
+        end_index = body_start + match.start() if match else len(self.text)
+        return self.text[body_start:end_index]
+
     @staticmethod
     def entries(section: str) -> list[Entry]:
         entries: list[Entry] = []
@@ -104,7 +115,7 @@ class CatalogValidator:
         main = self.section_between("## 📝 World Model Papers", "## 🧭 By Topic")
         topics = self.section_between("## 🧭 By Topic", RESOURCES_HEADING)
         resources = self.section_between(RESOURCES_HEADING, RELATED_REPOSITORIES_HEADING)
-        taxonomy = self.section_between("### 🧬 Taxonomy", "## 📌 Contents")
+        taxonomy = self.section_until_next_heading("### 🧬 Taxonomy", "###")
 
         main_entries = self.entries(main)
         topic_entries = self.entries(topics)

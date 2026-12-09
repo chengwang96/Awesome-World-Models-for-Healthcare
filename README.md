@@ -133,6 +133,14 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### 2026
 
+- (*arXiv'26*) **HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling**
+  [[📝 Paper](https://arxiv.org/abs/2612.09456)] [[💻 Code](https://github.com/jameszhou-gl/HiSAR)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Encodes native ICU variables into hierarchical patient-state and clinical-action latents, then uses an action-conditioned causal Transformer to predict the next latent state; on 72,208 MIMIC-IV ICU stays it supports 24-hour recursive forecasting of 124 clinical variables and improves latent trajectory separation between stable and deteriorating patients, but evaluation is single-source and retrospective, and treatment effects are not causally identified.</p>
+  </details>
+
 - (*arXiv'26*) **VESALIUS: A Generalist World Model of Human Anatomy from Sparse Medical Observations**
   [[📝 Paper](https://arxiv.org/abs/2612.04833)] [[🌐 Project](https://vesalius.pai-healthcare.com)]
   **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view + Temporal` · `Capability: Forecast + Simulate` · `Assets: Project`
@@ -1732,6 +1740,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2512.00306)]
 
 ### Longitudinal EHR and Clinical Trajectories
+
+- (*arXiv'26*) **HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling**
+  [[📝 Paper](https://arxiv.org/abs/2612.09456)] [[💻 Code](https://github.com/jameszhou-gl/HiSAR)]
 
 - (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
   [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]

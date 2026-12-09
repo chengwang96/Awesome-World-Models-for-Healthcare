@@ -21,6 +21,13 @@ class CatalogValidatorTests(unittest.TestCase):
     def test_current_catalog_is_valid(self) -> None:
         self.assertEqual(self.validate(README_TEXT), [])
 
+    def test_taxonomy_can_live_after_contents(self) -> None:
+        marker = "### 🧬 Taxonomy"
+        prefix, taxonomy_and_rest = README_TEXT.split(marker, 1)
+        taxonomy = taxonomy_and_rest.split("\n---\n", 1)[0]
+        moved = prefix + taxonomy_and_rest.split("\n---\n", 1)[1] + "\n---\n\n" + marker + taxonomy
+        self.assertEqual(self.validate(moved), [])
+
     def test_missing_qualification_is_reported(self) -> None:
         mutated = README_TEXT.replace(
             "<summary>Why it qualifies</summary>", "<summary>Notes</summary>", 1
