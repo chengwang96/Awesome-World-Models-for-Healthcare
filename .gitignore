@@ -8,6 +8,7 @@ urls_tmp.json
 /in
 /reports/design-lab/
 /reports/*-preview-*.png
+/reports/preview-*.png
 /reports/latex/.build/
 /reports/latex/final-check/
 /reports/latex/nov-preview/
