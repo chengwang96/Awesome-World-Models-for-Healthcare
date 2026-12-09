@@ -3,3 +3,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 urls_tmp.json
+
+# Local arXiv page caches and editorial design previews
+/in
+/reports/design-lab/
+/reports/*-preview-*.png
+/reports/latex/.build/
+/reports/latex/final-check/
+/reports/latex/nov-preview/
+/reports/latex/preview-structure/

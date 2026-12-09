@@ -141,6 +141,30 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   <p>Encodes native ICU variables into hierarchical patient-state and clinical-action latents, then uses an action-conditioned causal Transformer to predict the next latent state; on 72,208 MIMIC-IV ICU stays it supports 24-hour recursive forecasting of 124 clinical variables and improves latent trajectory separation between stable and deteriorating patients, but evaluation is single-source and retrospective, and treatment effects are not causally identified.</p>
   </details>
 
+- (*arXiv'26*) **A Physics-Grounded World Model of Brain Tissue: Rendering, Inverting and Intervening on Microstructure in MRI**
+  [[📝 Paper](https://arxiv.org/abs/2612.02861)]
+  **Metadata:** `State: Anatomy` · `Dynamics: Mechanistic` · `Capability: Simulate + Counterfactual + Plan` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A differentiable neural-operator renderer trained on 100K simulated microstructures at 0.2 µm maps tissue states of iron, myelin, and free water to multi-echo GRE magnitude and susceptibility with fiber-orientation dependence; inverse rendering recovers those maps and an intervention through a label-free disease stage produces model-based healthy twins. It matches cohort-measured white-matter orientation dependence across 1,379 scans, agrees with histology in an ex vivo MS brain, beats tissue-space, image-to-image, and flow-matching twins on synthetic pairs, and ranks in vivo echo schedules with ρ=0.92; the model has no temporal dynamics, individual twins are validated only in simulation, code and weights are only promised, and regional parameter leakage limits quantitative interpretation.</p>
+  </details>
+
+- (*arXiv'26*) **ETHOS-flex: Autoregressive Generation of Irregular, Mixed-Type Clinical Event Sequences**
+  [[📝 Paper](https://arxiv.org/abs/2612.05255)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Event sequence` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Fuses each EHR event's code, continuous inter-event time, and continuous measurement into one sequence position, then learns conditional distributions for all three and autoregressively samples future patient trajectories. On 299,712 MIMIC-IV patients it improves zero-shot outcome prediction and four laboratory forecasting tasks over ETHOS at roughly two-fifths the inference cost, with 100 sampled trajectories per outcome; evaluation is single-hospital and acute-stay, and treatment-conditioned state changes are not modeled.</p>
+  </details>
+
+- (*arXiv'26*) **VoxLQ: Longitudinal Brain MRI Interpolation with Actual Follow-Up Intervals and Native 3D Quadratic Deformation**
+  [[📝 Paper](https://arxiv.org/abs/2612.02957)]
+  **Metadata:** `State: Anatomy` · `Dynamics: Temporal + Spatial/view` · `Capability: Forecast` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Models a subject's brain anatomy as a continuous 3D deformation trajectory: four observed MRI scans with their actual follow-up intervals produce a quadratic deformation prior, and a temporally conditioned 3D network refines it to synthesize a missing visit. On a subject-disjoint ADNI test set it reduces masked MSE by 10.69% and improves PSNR by 0.46 dB over the strongest pairwise baseline; evaluation is limited to interval interpolation on one cohort, and extrapolation outside the observed window can amplify deformation error.</p>
+  </details>
+
 - (*arXiv'26*) **VESALIUS: A Generalist World Model of Human Anatomy from Sparse Medical Observations**
   [[📝 Paper](https://arxiv.org/abs/2612.04833)] [[🌐 Project](https://vesalius.pai-healthcare.com)]
   **Metadata:** `State: Anatomy` · `Dynamics: Spatial/view + Temporal` · `Capability: Forecast + Simulate` · `Assets: Project`
@@ -1521,6 +1545,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Medical Imaging and Radiology
 
+- (*arXiv'26*) **A Physics-Grounded World Model of Brain Tissue: Rendering, Inverting and Intervening on Microstructure in MRI**
+  [[📝 Paper](https://arxiv.org/abs/2612.02861)]
+
+- (*arXiv'26*) **VoxLQ: Longitudinal Brain MRI Interpolation with Actual Follow-Up Intervals and Native 3D Quadratic Deformation**
+  [[📝 Paper](https://arxiv.org/abs/2612.02957)]
+
 - (*arXiv'26*) **VESALIUS: A Generalist World Model of Human Anatomy from Sparse Medical Observations**
   [[📝 Paper](https://arxiv.org/abs/2612.04833)] [[🌐 Project](https://vesalius.pai-healthcare.com)]
 
@@ -1743,6 +1773,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 - (*arXiv'26*) **HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling**
   [[📝 Paper](https://arxiv.org/abs/2612.09456)] [[💻 Code](https://github.com/jameszhou-gl/HiSAR)]
+
+- (*arXiv'26*) **ETHOS-flex: Autoregressive Generation of Irregular, Mixed-Type Clinical Event Sequences**
+  [[📝 Paper](https://arxiv.org/abs/2612.05255)]
 
 - (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
   [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
