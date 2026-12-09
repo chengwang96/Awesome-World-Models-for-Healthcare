@@ -1,0 +1,809 @@
+\documentclass[lang=cn,a4paper,10pt,math=cm,chinesefont=nofont]{elegantpaper}
+\geometry{top=24mm,bottom=23mm,left=24mm,right=24mm,headheight=15pt}
+
+% -- Fonts -------------------------------------------------------------------
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+\newcommand*{\heiti}{\CJKfamily{zhhei}}
+\newcommand*{\kaishu}{\CJKfamily{zhkai}}
+
+% -- Page and typography -----------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[
+  UprightFont=*-regular,
+  BoldFont=*-bold,
+  ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic,
+  Extension=.otf]
+\setsansfont{texgyreheros}[
+  UprightFont=*-regular,
+  BoldFont=*-bold,
+  ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic,
+  Extension=.otf,
+  Scale=0.92]
+\setmonofont{lmmono10-regular.otf}[Scale=0.92]
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\hypersetup{
+  pdftitle={Medical World Model Monthly: December 2026},
+  pdfauthor={Awesome World Models for Healthcare},
+  pdfsubject={Bilingual monthly research brief},
+  pdfkeywords={medical world models, clinical trajectories, medical imaging, evidence maturity}
+}
+\usepackage{url}
+\urlstyle{same}
+
+\definecolor{ink}{HTML}{17212B}
+\definecolor{muted}{HTML}{5A6773}
+\definecolor{rule}{HTML}{D7DEE5}
+\definecolor{navy}{HTML}{173F5F}
+\definecolor{teal}{HTML}{007C77}
+\definecolor{ochre}{HTML}{C58A1A}
+\definecolor{brick}{HTML}{B24D3F}
+\definecolor{mist}{HTML}{EAF0F4}
+\definecolor{paper}{HTML}{F7F8F7}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\linespread{1.22}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.3em,topsep=0.3em}
+\captionsetup{font=small,labelfont={bf,sf},labelsep=period,skip=4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{navy}}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.55em}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{ink}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.35em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}MEDICAL WORLD MODEL MONTHLY}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}DECEMBER 2026 · 2026 年 12 月}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Awesome World Models for Healthcare}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\,/\,\pageref{LastPage}}
+
+\newcommand{\EN}[1]{\textsf{\color{muted}\footnotesize #1}}
+\newcommand{\CN}[1]{{\kaishu\color{muted}\footnotesize #1}}
+\newcommand{\bilingual}[2]{\par{\sffamily\bfseries\color{ink}#1}\par{\kaishu\footnotesize\color{muted}#2}\par}
+\newcommand{\metric}[2]{%
+  \parbox[t]{0.155\textwidth}{\raggedright
+    {\sffamily\bfseries\fontsize{22}{24}\selectfont\color{navy}#1\par}
+    \vspace{2pt}{\sffamily\fontsize{7.2}{9}\selectfont\color{muted}\MakeUppercase{#2}\par}}}
+\newcommand{\sourceurl}[1]{{\fontsize{5.7}{7}\selectfont\url{#1}}}
+
+\newcommand{\takeaway}[3]{%
+  \begin{tcolorbox}[
+    colback=mist,colframe=mist,arc=1.2mm,boxrule=0pt,
+    left=4mm,right=4mm,top=3mm,bottom=3mm,
+    borderline west={1.6pt}{0pt}{navy}]
+    {\sffamily\bfseries\color{navy}#1}\par
+    \vspace{2pt}{\small #2}\par
+    \vspace{2pt}{\kaishu\footnotesize\color{muted}#3}
+  \end{tcolorbox}}
+
+\newcommand{\smalltablefont}{\fontsize{7.3}{8.8}\selectfont}
+\newcommand{\levelbadge}[2]{%
+  \tikz[baseline=-0.6ex]{\node[
+    fill=#1,text=white,rounded corners=1.2pt,
+    inner xsep=4pt,inner ysep=1.4pt,
+    font=\sffamily\bfseries\fontsize{6.8}{7.2}\selectfont]{#2};}}
+
+\begin{document}
+
+% ===========================================================================
+% COVER / EDITORIAL FRONT
+% ===========================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-41mm]current page.north east);
+  \fill[teal] ([xshift=24mm,yshift=-41mm]current page.north west) rectangle ([xshift=37mm,yshift=-43.2mm]current page.north west);
+  \node[anchor=north west,text=white,align=left]
+    at ([xshift=24mm,yshift=-18mm]current page.north west)
+    {\sffamily\bfseries\fontsize{8.3}{10}\selectfont
+     AWESOME WORLD MODELS FOR HEALTHCARE\\[2pt]
+     \mdseries\color{white!76!navy}RESEARCH BRIEF · 研究简报};
+  \node[anchor=north east,text=white,align=right]
+    at ([xshift=-24mm,yshift=-18mm]current page.north east)
+    {\sffamily\bfseries\fontsize{8.3}{10}\selectfont
+     ISSUE 01 · 第 01 期\\[2pt]
+     \mdseries\color{white!76!navy}06 DECEMBER 2026};
+\end{tikzpicture}
+
+\vspace*{45mm}
+{\sffamily\bfseries\color{teal}\fontsize{9}{11}\selectfont
+  MONTHLY RESEARCH BRIEF\quad / \quad 月度研究简报\par}
+\vspace{7mm}
+{\sffamily\bfseries\color{ink}\fontsize{26}{31}\selectfont
+  Medical World Models\\[1mm]
+  at the End of 2026\par}
+\vspace{4mm}
+{\heiti\bfseries\color{ink}\fontsize{19}{25}\selectfont
+  医疗世界模型：\\[1mm]2026 年末的进展、证据与缺口\par}
+\vspace{8mm}
+\noindent{\color{rule}\rule{\linewidth}{0.6pt}\par}
+\vspace{6mm}
+\begin{minipage}[t]{0.63\textwidth}
+  \sffamily\fontsize{10.2}{14}\selectfont\color{ink}
+  A bilingual reading of the December 2026 literature: real advances,
+  open claims, and the operational evidence still missing.
+
+  \vspace{4mm}
+  {\kaishu\fontsize{9.4}{14}\selectfont\color{muted}
+  一份以证据为先的中英双语月度观察：梳理 2026 年 12 月医疗世界模型研究
+  的真实增量、方法转向，以及仍未解决的临床验证缺口。}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \raggedright\sffamily\footnotesize\color{muted}
+  \textbf{\color{ink}DATA CUTOFF}\\
+  2026-12-06\\[2.2mm]
+  \textbf{\color{ink}CATALOG}\\
+  174 papers\\[2.2mm]
+  \textbf{\color{ink}EVIDENCE BASE}\\
+  5 committed additions\\
+  3 pending candidates\\[2.2mm]
+  \textbf{\color{ink}COVERAGE}\\
+  8 items · 9 topic assignments\\[2.2mm]
+  \textbf{\color{ink}VALIDATION}\\
+  2 external · 0 closed-loop\\[2.2mm]
+  \textbf{\color{ink}REPRODUCIBILITY}\\
+  57 with code or weights
+\end{minipage}
+
+\vspace{7mm}
+\begin{tcolorbox}[colback=paper,colframe=paper,boxrule=0pt,arc=0pt,left=4mm,right=4mm,top=3mm,bottom=3mm]
+  {\sffamily\bfseries\footnotesize\color{navy}EDITOR'S NOTE / 编者按}\\[2pt]
+  {\small The field's center of gravity is moving from “can we generate a plausible
+  medical future?” to “can we recover an unobserved state and act on it?”
+  The second question remains much less settled.\par}
+  {\kaishu\footnotesize\color{muted}
+  这一领域的重心，正在从“能否生成看似合理的医学未来”，转向“能否恢复未观察状态，
+  并据此行动”。后一个问题远未解决。}
+\end{tcolorbox}
+
+\newpage
+
+% ===========================================================================
+% EXECUTIVE PAGE
+% ===========================================================================
+\section*{Executive summary\quad 执行摘要}
+\addcontentsline{toc}{section}{Executive summary / 执行摘要}
+
+\begin{tcolorbox}[colback=white,colframe=rule,boxrule=0.5pt,arc=1mm,
+  left=4mm,right=4mm,top=3mm,bottom=3mm]
+\metric{174}{catalogued papers}\hfill
+\metric{8}{December additions}\hfill
+\metric{2}{L3 external evidence}\hfill
+\metric{0}{L4 closed-loop}\hfill
+\metric{67\%}{paper-only}
+\end{tcolorbox}
+\vspace{-1mm}
+{\footnotesize\color{muted}
+\textbf{Caption.} Eight December items: five committed and three pending at the
+cutoff. Topic totals sum to nine because MedACE belongs to two topics.
+“Paper only” is 117 of 174 catalogued papers. 图注：12 月共 8 项，含 5 篇已提交
+与 3 篇待确认；主题合计为 9 因 MedACE 跨两类；“仅论文”为 174 篇中的 117 篇。}
+
+\vspace{4mm}
+\bilingual{Three findings that should change how the month is read}
+{三件应当改变阅读方式的事实}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item \textbf{The increment is narrow, not broad.}
+  Patient trajectories and anatomical state inference account for seven of the
+  nine topic assignments. Surgery and cellular dynamics added nothing.
+  \CN{增量高度集中：患者轨迹与解剖状态推断占据九个主题归属中的七个；手术与细胞动力学为零。}
+
+  \item \textbf{External validation exists, but remains exceptional.}
+  Poetics and VESALIUS reach L3 through independent cohorts. The other six
+  items remain retrospective or single-source. No addition reaches L4.
+  \CN{外部验证仍属例外：Poetics 与 VESALIUS 达到 L3；其余六项仍为回顾性或单一数据源，没有 L4。}
+
+  \item \textbf{The binding constraint is now paired state–action evidence.}
+  The catalog has imaging, time, and treatment data separately. It still lacks
+  a public resource that combines all three at clinically usable scale.
+  \CN{核心瓶颈已转为“状态–动作”配对证据：影像、时间与治疗数据各自存在，但尚缺可临床使用的公开三模态资源。}
+\end{enumerate}
+
+\takeaway{The month in one sentence / 一句话判断}
+{December's genuine advance is the tighter coupling of sparse observations to
+latent anatomical or patient state; the missing advance is evidence that such
+states can be changed, and chosen among, in real care.}
+{12 月真正的进展，是把稀疏观察更紧密地耦合到潜在解剖或患者状态；仍缺失的，
+是这些状态能够在真实诊疗中被改变、并被用于决策的证据。}
+
+\section*{Contents\quad 目录}
+\vspace{-1mm}
+\begin{multicols}{2}
+\small
+\begin{itemize}[leftmargin=0pt,label={},itemsep=2pt,parsep=0pt]
+  \item \textbf{01}~ The December increment / 12 月增量
+  \item \textbf{02}~ Evidence, not eloquence / 证据而非修辞
+  \item \textbf{03}~ Data access and compute / 数据准入与算力
+  \item \textbf{04}~ What to watch next / 下月观察
+  \item \textbf{A}~ Method and counting rules / 方法与计数口径
+\end{itemize}
+\end{multicols}
+
+\newpage
+
+% ===========================================================================
+% 01 — THE INCREMENT
+% ===========================================================================
+\section{The December increment\quad 12 月增量}
+
+\bilingual{01.1\quad A small month with a clear center}
+{01.1\quad 增量不大，但方向清楚}
+
+The eight December items are best understood as two clusters. Four concern
+recovering or forecasting anatomical state from sparse observations
+(VESALIUS, GeXCo, the brain-tissue world model, VoxLQ). Four concern patient
+trajectories or clinical decision state (MedACE, Poetics, PedsFM, ETHOS-flex).
+The apparent breadth is therefore narrower than the raw count.
+
+{\kaishu 八项工作可归为两簇：四项从稀疏观察恢复或预测解剖状态（VESALIUS、
+GeXCo、脑组织世界模型、VoxLQ）；四项建模患者轨迹或临床决策状态（MedACE、
+Poetics、PedsFM、ETHOS-flex）。因此，真实覆盖面比“新增八篇”更窄。}
+
+\begin{figure}[htbp]
+  \centering
+  \vspace{-4mm}
+  \begin{tikzpicture}[
+    every node/.style={inner sep=1pt},
+    box/.style={rounded corners=1.2mm,draw=rule,fill=white,align=left,
+      inner sep=3.2mm,minimum height=20mm,text width=55mm,
+      execute at begin node={\setlength{\parindent}{0pt}}},
+    head/.style={font=\sffamily\bfseries\small,color=navy},
+    sub/.style={font=\sffamily\footnotesize,color=muted},
+    arr/.style={-{Stealth[length=2.2mm]},line width=0.7pt,draw=muted}]
+
+    \node[box,fill=mist] (obs) at (0,0) {%
+      {\sffamily\bfseries\small\color{navy}SPARSE OBSERVATION\par}%
+      \footnotesize X-ray · MRI · CT\par
+      \footnotesize Sparse visits · sparse views\par
+      \kaishu\footnotesize\color{muted}稀疏观察：影像、就诊序列\par
+    };
+    \node[box,fill=mist] (state) at (4.12,0) {%
+      {\sffamily\bfseries\small\color{navy}LATENT MEDICAL STATE\par}%
+      \footnotesize Anatomy · physiology\par
+      \footnotesize Patient history · function\par
+      \kaishu\footnotesize\color{muted}潜在医学状态：解剖、生理、病史\par
+    };
+    \node[box,text width=58mm] (action) at (2.08,-3.55) {%
+      {\sffamily\bfseries\small\color{brick}TREATMENT / ACTION\par}%
+      \footnotesize The weakest empirical link\par
+      \kaishu\footnotesize\color{muted}治疗/动作：最薄弱的证据环节\par
+    };
+    \node[box] (roll) at (7.92,-3.55) {%
+      {\sffamily\bfseries\small\color{teal}OPERATIONAL ROLLOUT\par}%
+      \footnotesize Forecast · simulate\par
+      \footnotesize Plan · control\par
+      \kaishu\footnotesize\color{muted}可执行推演：预测、模拟、规划、控制\par
+    };
+    \node[box,text width=88mm,draw=rule!55,fill=paper] (missing) at (3.45,-5.9) {%
+      {\sffamily\bfseries\small\color{brick}THE UNRESOLVED LINK\par}%
+      \footnotesize No paired benchmark yet\par
+      \kaishu\footnotesize\color{muted}尚未解决：缺少“状态–动作–结局”配对基准\par
+    };
+    \draw[arr] (obs) -- (state);
+    \draw[arr] (state) -- (roll);
+    \draw[arr,dashed,brick] (action) -- (state);
+    \draw[arr,dashed,brick] (action) -- (roll);
+  \end{tikzpicture}
+  \caption{December strengthens the observation→state link (solid), but not
+  materially the action→state→outcome link (dashed).}
+  {\footnotesize\color{muted}12 月工作强化了“观察→状态”链路（实线），
+  尚未实质强化“动作→状态→结局”链路（虚线）。}
+  \label{fig:pipeline}
+\end{figure}
+
+\bilingual{01.2\quad Topic composition}
+{01.2\quad 主题构成}
+
+Table~\ref{tab:topic} separates committed additions from pending candidates.
+MedACE is counted twice by topic but once in the paper total. This distinction
+matters: the catalog's operational counts should not be inflated by editorial
+pipeline status.
+
+\begin{table}[htbp]
+  \centering
+  \smalltablefont
+  \caption{December topic composition / 12 月主题构成}
+  \label{tab:topic}
+  \begin{tabularx}{\textwidth}{@{}Y C{13mm} C{15mm} C{15mm} Y@{}}
+    \toprule
+    \textbf{Topic / 主题} & \textbf{Committed} & \textbf{Pending} & \textbf{Total} & \textbf{Representative work}\\
+    \midrule
+    Medical imaging \& radiology & 2 & 2 & 4 & VESALIUS, GeXCo, VoxLQ\\
+    Longitudinal EHR \& trajectories & 3 & 1 & 4 & MedACE, Poetics, PedsFM\\
+    Treatment planning \& decision support & 1 & 0 & 1 & MedACE\\
+    Surgical simulation \& embodied care & 0 & 0 & 0 & No December addition\\
+    Computational biology \& cell dynamics & 0 & 0 & 0 & No December addition\\
+    \midrule
+    \multicolumn{3}{@{}l}{\textbf{Topic assignments}} & \textbf{9} & \textbf{8 unique papers}\\
+    \bottomrule
+  \end{tabularx}
+  \par\vspace{1mm}
+  {\footnotesize\color{muted}MedACE belongs to two topics. 注：MedACE 跨两个主题，
+  因此主题归属合计为 9，去重后为 8 篇。}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.80\textwidth,height=62mm,
+      xbar stacked, xmin=0,xmax=4.2,
+      bar width=4.6mm,
+      xlabel={Topic assignments / 主题归属},ylabel={},
+      symbolic y coords={Cell dynamics, Surgery, Treatment, EHR, Imaging},
+      ytick=data,
+      yticklabels={Cell dynamics / 细胞动力学,
+        Surgery / 手术仿真,
+        Treatment / 治疗规划,
+        EHR / 纵向轨迹,
+        Imaging / 医学影像},
+      yticklabel style={font=\scriptsize,color=ink},
+      ylabel style={yshift=-6mm,font=\footnotesize,color=muted},
+      xmajorgrids,grid style={rule!45},
+      axis line style={draw=none},
+      tick style={draw=rule},
+      x tick label style={font=\scriptsize,color=muted},
+      label style={font=\footnotesize,color=muted},
+      legend style={at={(0.5,1.19)},anchor=north,legend columns=2,
+        draw=none,font=\footnotesize,fill=none},
+      nodes near coords, nodes near coords style={font=\sffamily\bfseries\scriptsize,color=white},
+      enlarge y limits=0.08]
+      \addplot[fill=navy,draw=none] coordinates
+        {(2,Imaging) (3,EHR) (1,Treatment) (0,Surgery) (0,Cell dynamics)};
+      \addplot[fill=ochre,draw=none] coordinates
+        {(2,Imaging) (1,EHR) (0,Treatment) (0,Surgery) (0,Cell dynamics)};
+      \legend{Committed / 已提交, Pending / 待确认}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The apparent “imaging/EHR” balance is partly an editorial artifact:
+  two imaging items and one EHR item remained pending.}
+  {\footnotesize\color{muted}影像与轨迹的“平衡”部分来自编辑状态：
+  截止日仍有两项影像、一项轨迹工作待确认。}
+  \label{fig:topics}
+\end{figure}
+
+% ===========================================================================
+% 02 — EVIDENCE
+% ===========================================================================
+\newpage
+\section{Evidence, not eloquence\quad 证据而非修辞}
+
+\bilingual{02.1\quad A four-level maturity scale}
+{02.1\quad 四级证据成熟度}
+
+The scale below evaluates evaluative evidence, not scientific ambition. A paper
+can be methodologically elegant and still remain L1 or L2. The levels are
+deliberately conservative: “external” requires a genuinely independent cohort,
+not merely a held-out split from the same institution.
+
+{\kaishu 下述分级评价的是验证强度，而非科学野心。方法优雅并不自动意味着 L3。
+“外部”必须是独立队列，不能只是同机构留出集。}
+
+\begin{table}[htbp]
+  \centering
+  \smalltablefont
+  \caption{Maturity levels used in this issue / 本期证据分级}
+  \label{tab:levels}
+\begin{tabularx}{\textwidth}{@{}C{13mm} L{61mm} Y@{}}
+    \toprule
+    \textbf{Level} & \textbf{Operational definition} & \textbf{What it licenses}\\
+    \midrule
+    \levelbadge{muted}{L1} & Single-step prediction or generation; no executable rollout. & A claim about a model's output, not its dynamics.\\
+    \levelbadge{ochre}{L2} & Retrospective multi-step rollout or simulation on real data; no external or prospective validation. & Internal feasibility; not transportability.\\
+    \levelbadge{teal}{L3} & Independent external cohort, cross-institutional, or prospective evidence. & Stronger transportability; still not clinical utility.\\
+    \levelbadge{brick}{L4} & Real clinical or robotic closed-loop use with outcome evaluation. & Operational efficacy in a bounded setting.\\
+    \bottomrule
+  \end{tabularx}
+  \par\vspace{1mm}
+  {\footnotesize\color{muted}Levels describe evidence strength, not paper quality.
+  等级描述证据强度，不评价论文质量。}
+\end{table}
+
+\bilingual{02.2\quad Where the eight additions sit}
+{02.2\quad 八项新增落在哪里}
+
+\begin{table}[htbp]
+  \centering
+  \smalltablefont
+  \caption{Provisional evidence placement of December additions / 12 月新增论文的证据定位}
+  \label{tab:evidence}
+  \begin{tabularx}{\textwidth}{@{}L{27mm} C{9mm} Y Y@{}}
+    \toprule
+    \textbf{Paper} & \textbf{Level} & \textbf{Strongest evidence} & \textbf{Principal limitation}\\
+    \midrule
+    MedACE & \levelbadge{ochre}{L2} & MIMIC-IV state prediction with closed-loop agent interaction & One data source; RL failures and elevated mortality risk during training\\
+    Poetics & \levelbadge{teal}{L3} & UK Biobank training; external validation in MIMIC-IV & Treatment-conditioned transitions remain future work\\
+    PedsFM & \levelbadge{ochre}{L2} & Three U.S. PICUs; 12-hour patient rollout & No independent external hospital; data not public\\
+    VESALIUS & \levelbadge{teal}{L3} & 13 unseen external datasets and in-vivo cohorts & Acquisition experiments retrospective; disease-progression rollout not evaluated\\
+    GeXCo & \levelbadge{ochre}{L2} & CT-RATE plus two external CT-derived benchmarks & Neither training nor evaluation uses real acquired chest radiographs\\
+    Brain-tissue WM & \levelbadge{ochre}{L2} & Three in-vivo cohorts; ex-vivo histology & No temporal dynamics; individual twins validated only in simulation\\
+    ETHOS-flex & \levelbadge{ochre}{L2} & Autoregressive trajectories on MIMIC-IV & Single hospital, acute stay; no treatment actions\\
+    VoxLQ & \levelbadge{ochre}{L2} & Subject-disjoint ADNI test set & Interval interpolation only; no extrapolation\\
+    \bottomrule
+  \end{tabularx}
+  \par\vspace{1mm}
+  {\footnotesize\color{muted}Assessments are editorial and provisional.
+  分级为编辑判断，后续可随证据更新。}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[x=18.5mm,y=13mm]
+    \fill[paper!92] (0,0.5) rectangle (4,4.5);
+    \node[anchor=south,font=\sffamily\bfseries\scriptsize,color=muted] at (0.5,4.55) {DESCRIPTION};
+    \node[anchor=south,font=\sffamily\bfseries\scriptsize,color=muted] at (1.5,4.55) {INTERNAL};
+    \node[anchor=south,font=\sffamily\bfseries\scriptsize,color=muted] at (2.5,4.55) {TRANSPORT};
+    \node[anchor=south,font=\sffamily\bfseries\scriptsize,color=muted] at (3.5,4.55) {OPERATIONAL};
+
+    \node[anchor=east,font=\footnotesize,align=right] at (-0.2,4) {MedACE / L2};
+    \node[anchor=east,font=\footnotesize,align=right] at (-0.2,3) {Poetics / L3};
+    \node[anchor=east,font=\footnotesize,align=right] at (-0.2,2) {VESALIUS / L3};
+    \node[anchor=east,font=\footnotesize,align=right] at (-0.2,1) {Six L2 additions};
+
+    \fill[ochre] (0.12,3.70) rectangle (0.88,4.30);
+    \fill[ochre] (1.12,3.70) rectangle (1.88,4.30);
+    \fill[teal] (0.12,2.70) rectangle (0.88,3.30);
+    \fill[teal] (1.12,2.70) rectangle (1.88,3.30);
+    \fill[teal] (2.12,2.70) rectangle (2.88,3.30);
+    \fill[teal] (0.12,1.70) rectangle (0.88,2.30);
+    \fill[teal] (1.12,1.70) rectangle (1.88,2.30);
+    \fill[teal] (2.12,1.70) rectangle (2.88,2.30);
+    \fill[ochre] (0.12,0.62) rectangle (0.88,0.88);
+    \fill[ochre] (1.12,0.62) rectangle (1.88,0.88);
+    \node[font=\sffamily\bfseries\scriptsize,color=brick,
+      align=center,text width=18mm] at (3.52,4.0) {NO DECEMBER\\ENTRY};
+
+    \node[anchor=north,font=\sffamily\bfseries\scriptsize,color=muted]
+      at (0.5,0.2) {DESCRIBE};
+    \node[anchor=north,font=\sffamily\bfseries\scriptsize,color=muted]
+      at (1.5,0.2) {ROLL OUT};
+    \node[anchor=north,font=\sffamily\bfseries\scriptsize,color=muted]
+      at (2.5,0.2) {TRANSFER};
+    \node[anchor=north,font=\sffamily\bfseries\scriptsize,color=muted]
+      at (3.5,0.2) {ACT};
+  \end{tikzpicture}
+  \caption{Each filled square marks demonstrated evidence; no December addition
+  reaches the operational column. Two reach external validation; six remain
+  retrospective.}
+  {\footnotesize\color{muted}实心方块表示已达到的证据层级；12 月没有工作进入
+  “真实运行”列；两项达到外部验证，六项仍为回顾性证据。}
+  \label{fig:evidence}
+\end{figure}
+
+\takeaway{Why this matters / 为什么重要}
+{If every paper is described as “a world model,” the term stops carrying
+information. The useful distinction is not model family but what the evidence
+permits us to claim: description, retrospective rollout, transportability, or
+operational efficacy.}
+{如果所有论文都被称为“世界模型”，这个词就失去信息量。真正有用的区分不在于模型家族，
+而在于证据允许我们主张到哪一步：描述、回顾性推演、可迁移性，或真实运行效果。}
+
+\newpage
+
+% ===========================================================================
+% 03 — DATA AND COMPUTE
+% ===========================================================================
+\section{Data access and compute\quad 数据准入与算力}
+
+\bilingual{03.1\quad Access is part of the scientific claim}
+{03.1\quad 数据准入本身就是科学主张的一部分}
+
+The catalog's most consequential inequality is not model size. It is access:
+four resources can be downloaded directly; five require registration or ethics
+approval; one is effectively closed. A paper trained on a closed three-hospital
+cohort cannot be reproduced by an independent academic group, regardless of
+its architecture.
+
+{\kaishu 目录中最重要的不平等不是模型规模，而是数据准入：四项可直接下载，
+五项需注册或伦理审批，一项实质封闭。基于封闭三院队列训练的论文，
+无论架构如何，独立学术团队都无法复现。}
+
+\begin{table}[htbp]
+  \centering
+  \smalltablefont
+  \caption{Data access tiers for representative resources / 代表性数据资源的准入层级}
+  \label{tab:data}
+  \vspace{-1.5mm}
+  \begin{tabularx}{\textwidth}{@{}L{31mm} L{9mm} Y L{29mm}@{}}
+    \toprule
+    \textbf{Resource} & \textbf{Tier} & \textbf{Scale and modality} & \textbf{Access route}\\
+    \midrule
+    Open-H-Embodiment & A & 750–780 h; ~120k video–kinematics trajectories; 4.5 TB surgical/ultrasound robot data & CC-BY-4.0, direct\\
+    CT-RATE & A & 25,692 scans / 21,304 patients; 50,188 volumes; chest 3D CT + reports & Public terms, direct\\
+    ACDC & A & 150 cine MRI cases (100/50 train–test); cardiac segmentation & CC BY-NC-SA 4.0, direct\\
+    REAL-Colon & A & 60 colonoscopies; 2.7M frames; 350k polyp boxes & CC BY 4.0, direct\\
+    EchoNet-Dynamic & B & 10,030 apical four-chamber echo videos; EF labels & Registration, non-commercial\\
+    BraTS 2024 & B & 2,728 multi-parametric brain MRI cases; tumour subtypes & Registration/application, non-commercial\\
+    Cholec80 / CholecT50 & B & 80 / 50 laparoscopic cholecystectomy videos; phase and triplet labels & Application, research use\\
+    UK Biobank Imaging & B & ~100k–105k participants; multi-organ MRI, DXA, ultrasound, EHR & Paid application and approval\\
+    MIMIC-IV & B & 364k patients; 546k admissions; 94k ICU stays; EHR, vitals, labs, drugs & PhysioNet credentialing\\
+    PedsFM PICU cohort & C & Three U.S. PICUs; longitudinal paediatric trajectories & Not publicly available\\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Tier A / 可直接下载}} & \multicolumn{2}{@{}l}{4 resources}\\
+    \multicolumn{2}{@{}l}{\textbf{Tier B / 注册或审批}} & \multicolumn{2}{@{}l}{5 resources}\\
+    \multicolumn{2}{@{}l}{\textbf{Tier C / 实质封闭}} & \multicolumn{2}{@{}l}{1 resource}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \vspace{-8mm}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.82\textwidth,height=63mm,
+      ybar,bar width=11mm,ymin=0,ymax=6,
+      symbolic x coords={Tier A,Tier B,Tier C},
+      xtick=data,
+      xticklabels={Direct download / 直接下载,Registration or approval / 注册审批,Restricted / 受限},
+      ylabel={Representative resources / 代表性资源数},
+      ylabel style={font=\footnotesize,color=muted},
+      tick label style={font=\footnotesize},
+      axis line style={rule},tick style={draw=rule},
+      ymajorgrids,grid style={rule!55},
+      nodes near coords,nodes near coords style={font=\sffamily\bfseries\large,color=ink},
+      enlarge x limits=0.25]
+      \addplot[fill={navy},draw=none] coordinates {(Tier A,4) (Tier B,5) (Tier C,1)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Access tiers for the ten representative resources discussed in this
+  issue. Tier counts are not catalog-wide resource counts.}
+  {\footnotesize\color{muted}本期讨论的十项代表性资源准入层级；
+  不代表目录全部资源统计。}
+  \label{fig:access}
+\end{figure}
+
+\bilingual{03.2\quad Compute is a threshold, not a leaderboard}
+{03.2\quad 算力是门槛，不是排行榜}
+
+Most narrow, short-horizon medical world models can be started with one to eight
+40–80 GB GPUs. The exceptions are video diffusion, 3D foundation models, and
+general anatomical models trained across institutions. For readers choosing a
+first project, the rational default is still public weights plus adaptation,
+not from-scratch pretraining.
+
+{\kaishu 多数“窄状态、短时程”模型可用 1–8 张 40–80 GB GPU 启动；
+例外是视频扩散、3D 基础模型与跨机构通用解剖模型。对首次进入该方向的研究者，
+更理性的默认路线仍是公开权重加适配，而非从零预训练。}
+
+\begin{table}[htbp]
+  \centering
+  \smalltablefont
+  \caption{Order-of-magnitude compute envelopes / 算力量级估计}
+  \label{tab:compute}
+  \begin{tabularx}{\textwidth}{@{}Y L{29mm} L{25mm} L{19mm} L{27mm}@{}}
+    \toprule
+    \textbf{Target} & \textbf{Representative work} & \textbf{Minimum} & \textbf{Recommended} & \textbf{Time}\\
+    \midrule
+    EHR patient-trajectory model & GRU/Transformer/JEPA & 1×24 GB & 1–2×40–80 GB & Hours–2 days\\
+    2D/3D medical imaging model & Segmentation, reconstruction, diffusion & 1×24–40 GB & 1–4×80 GB & 3–10 days\\
+    Cardiac/ultrasound video WM & EchoWorld & 1×80 GB inference & 4×A100 training & ~14 hours\\
+    3D CT foundation model & CT-CLIP & 1×80 GB fine-tuning & 4×A100 80 GB & Days–2 weeks\\
+    Surgical video diffusion & Cosmos-H-Surgical-Simulator & 32 GB inference & 8–64×80 GB & 100s–10k GPU-hours\\
+    Cellular perturbation WM & Lingshu-Cell & 2–4×A800 & 8–16×A800 & Days–2 weeks\\
+    General anatomical FM & VESALIUS & Single H200 inference & Multi-institution pretraining & Not single-lab scale\\
+    \bottomrule
+  \end{tabularx}
+  \par\vspace{1mm}
+  {\footnotesize\color{muted}Planning estimates, not benchmark measurements.
+  表中为规划量级，不是统一基准测试结果。}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.86\textwidth,height=70mm,
+      xmin=0.6,xmax=6.4,ymin=0.7,ymax=7.2,
+      xtick={1,2,3,4,5,6},
+      xticklabels={EHR,2D/3D imaging,Cardiac video,3D CT,Surgical video,Cellular},
+      ytick={1,2,3,4,5,6,7},
+      yticklabels={24 GB,40 GB,2×A800,4×A100,8×A800,32×A100,64×A100},
+      xlabel={Model family / 模型类型},
+      ylabel={Typical starting scale / 典型启动规模},
+      xlabel style={font=\footnotesize,color=muted},
+      ylabel style={font=\footnotesize,color=muted},
+      tick label style={font=\scriptsize},
+      x tick label style={rotate=24,anchor=east},
+      axis line style={rule},tick style={draw=rule},
+      ymajorgrids,grid style={rule!55}]
+      \addplot[only marks,mark=*,mark size=3.2pt,color=navy]
+        coordinates {(1,1) (2,2) (3,4) (4,4) (5,7) (6,3)};
+      \addplot[only marks,mark=square*,mark size=3pt,color=teal]
+        coordinates {(1,2) (2,4) (3,5) (4,5) (5,7) (6,5)};
+      \legend{Minimum / 最小可行,Recommended / 推荐}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The operational divide is between narrow state models and
+  video/generalist foundation models. Points are ordinal planning bins, not
+  measured hardware requirements.}
+  {\footnotesize\color{muted}真正的分界在“窄状态模型”与“视频/通用基础模型”之间；
+  图中为有序规划档位，不是实测硬件需求。}
+  \label{fig:compute}
+\end{figure}
+
+\newpage
+
+% ===========================================================================
+% 04 — WATCHLIST
+% ===========================================================================
+\section{What to watch next\quad 下月观察}
+
+\bilingual{04.1\quad Five falsifiable questions}
+{04.1\quad 五个可被证伪的问题}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.1em,itemsep=0.55em]
+  \item \textbf{Will any surgical world model report closed-loop policy success
+  or real robot transfer, rather than only video fidelity?}
+  \CN{是否会出现报告闭环策略成功率或真实机器人迁移的手术世界模型，而不只是视频保真度？}
+
+  \item \textbf{Will clinical trajectory models run treatment-conditioned rollout
+  in a genuinely external hospital?}
+  \CN{临床轨迹模型是否会在真正外部的医院开展治疗条件 rollout，而不只是预测已观察到的未来？}
+
+  \item \textbf{Will anatomical world models move from cross-view reconstruction
+  to longitudinal disease progression and intervention response?}
+  \CN{解剖世界模型能否从跨视角重建，推进到纵向疾病进展与干预响应？}
+
+  \item \textbf{Will a public dataset pair imaging, a longitudinal time axis, and
+  treatment actions at usable scale?}
+  \CN{是否会出现同时具备影像、纵向时间轴与治疗动作的可公开、可用规模数据集？}
+
+  \item \textbf{Will the share of papers with public code or weights rise above
+  the current 33\%?}
+  \CN{公开代码或权重的比例能否超过当前的 33\%？}
+\end{enumerate}
+
+\bilingual{04.2\quad A note on negative evidence}
+{04.2\quad 关于负面证据}
+
+This issue's most important absence is not a missing paper. It is the continued
+absence of a public benchmark in which a learned model must choose among
+interventions, roll out the chosen state, and be scored on an outcome that the
+model did not generate. Until that benchmark exists, “treatment planning”
+claims should be read as in-model planning claims, not clinical benefit claims.
+
+{\kaishu 本期最重要的空缺不是少了一篇论文，而是仍缺一个公开基准：
+模型必须在干预之间做选择、推演所选状态，并以并非由该模型生成的真实结局计分。
+在这一基准出现之前，“治疗规划”应读作模型内规划主张，而非临床获益主张。}
+
+\begin{tcolorbox}[colback=navy,colframe=navy,coltext=white,arc=1mm,
+  left=5mm,right=5mm,top=3.5mm,bottom=3.5mm]
+  {\sffamily\bfseries\small NEXT MONTH'S FIRST QUESTION}\\[1.5mm]
+  {\fontsize{12}{15}\selectfont
+  Did any paper demonstrate transportability \emph{and} action sensitivity
+  in the same external cohort?}\\[2.5mm]
+  {\kaishu\footnotesize\color{white!80!navy}
+  下月第一个问题：是否有论文在同一外部队列中，同时证明可迁移性与动作敏感性？}
+\end{tcolorbox}
+
+\newpage
+
+% ===========================================================================
+% APPENDIX
+% ===========================================================================
+\section*{Appendix A\quad Counting rules and caveats}
+\addcontentsline{toc}{section}{Appendix A / 方法与计数口径}
+
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.2em,itemsep=0.4em]
+  \item \textbf{Catalog baseline.} 174 main-list papers at the cutoff. The
+  December increment is five committed additions plus three pending candidates.
+  \CN{截止日主列表 174 篇；12 月增量为 5 篇已提交加 3 篇待确认。}
+
+  \item \textbf{Publication status.} 139 preprints, 29 formally accepted papers,
+  four workshop papers, and two rejected or withdrawn papers.
+  \CN{139 篇预印本、29 篇正式中稿、4 篇 workshop、2 篇被拒或撤稿。}
+
+  \item \textbf{Topic double counting.} MedACE is assigned to both longitudinal
+  EHR and treatment planning. Topic assignments therefore sum to nine for eight
+  unique papers.
+  \CN{MedACE 同时归入纵向轨迹与治疗规划，故 8 篇论文对应 9 个主题归属。}
+
+  \item \textbf{Evidence levels.} L1–L4 are editorial judgments about evaluation
+  strength. They do not rank methodological novelty or engineering quality.
+  \CN{L1–L4 是编辑对验证强度的判断，不排序方法新颖性或工程质量。}
+
+  \item \textbf{Resource counts.} The “4 / 6 / 8” catalog counts refer to
+  datasets, benchmarks, and simulators in the README, not to the ten
+  representative resources discussed in Section 3.
+  \CN{“4 / 6 / 8”指 README 中的数据集、基准与模拟器条目，不是第 3 节讨论的十项代表性资源。}
+
+  \item \textbf{Status language.} “Paper only” means no public code or weights
+  were identified through the cutoff; it is not proof that none exists.
+  \CN{“仅论文”指截止日未识别到公开代码或权重，不证明其不存在。}
+\end{enumerate}
+
+\vspace{4mm}
+\section*{Source register\quad 论文索引}
+\addcontentsline{toc}{section}{Source register / 论文索引}
+
+{\footnotesize\color{muted}
+The eight December additions discussed in this issue. URLs are included for
+verification; bibliographic claims remain attributable to the primary papers.
+\kaishu 本期讨论的八项 12 月新增工作；链接用于核验，具体主张以原文为准。}
+
+\vspace{2mm}
+\begingroup
+\smalltablefont
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\dimexpr\linewidth-20pt\relax}{@{}L{19mm} Y L{36mm}@{}}
+  \toprule
+  \textbf{Paper} & \textbf{Focus} & \textbf{Primary source}\\
+  \midrule
+  MedACE & Clinical environment; treatment decisions & \href{https://aclanthology.org/2026.findings-emnlp.2316/}{\fontsize{4.8}{5.8}\selectfont aclanthology.org/\allowbreak 2026.findings-emnlp.2316}\\
+  Poetics & Generative patient models; external validation & \sourceurl{https://arxiv.org/abs/2612.01795}\\
+  PedsFM & Paediatric trajectories; 12-hour rollout & \sourceurl{https://arxiv.org/abs/2611.40221}\\
+  VESALIUS & Generalist anatomy; sparse observations & \sourceurl{https://arxiv.org/abs/2612.04833}\\
+  GeXCo & Biplanar X-ray to CT & \sourceurl{https://arxiv.org/abs/2612.05724}\\
+  Brain-tissue WM & MRI microstructure inversion & \sourceurl{https://arxiv.org/abs/2612.02861}\\
+  ETHOS-flex & Irregular clinical event sequences & \sourceurl{https://arxiv.org/abs/2612.05255}\\
+  VoxLQ & Longitudinal brain MRI interpolation & \sourceurl{https://arxiv.org/abs/2612.02957}\\
+  \bottomrule
+\end{tabularx}
+\endgroup
+
+\vspace{5mm}
+\begin{tcolorbox}[colback=paper,colframe=rule,boxrule=0.5pt,arc=1mm,
+  left=4mm,right=4mm,top=3mm,bottom=3mm]
+  {\sffamily\bfseries\footnotesize\color{navy}SOURCE NOTE / 资料说明}\\[1.5mm]
+  {\footnotesize
+  This brief summarises the repository
+  \href{https://github.com/chengwang96/Awesome-World-Models-for-Healthcare}{Awesome-World-Models-for-Healthcare}.
+  Figures are generated from the December working draft and are designed to be
+  reproducible from the accompanying \texttt{reports/2026-12-monthly.md}.
+  Bibliographic claims remain attributable to the primary papers listed there.\\
+  \kaishu\color{muted}
+  本简报基于上述开源目录整理；图表数据来自 12 月工作稿，并可由随附 Markdown
+  重新生成。具体论文主张仍以其原文为准。}
+\end{tcolorbox}
+
+\vfill
+{\sffamily\footnotesize\color{muted}
+\textbf{Prepared for internal editorial review.}\quad
+Not a clinical guideline, systematic review, or evidence-grading instrument.
+\quad\textbf{仅供内部编辑审阅，不构成临床指南、系统综述或正式证据分级工具。}}
+
+\end{document}

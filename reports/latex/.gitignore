@@ -1,0 +1,11 @@
+*.aux
+*.bcf
+*.log
+*.out
+*.run.xml
+build-*.log
+preview-*.png
+final-preview-*.png
+cover-final.png
+page4-final.png
+check-*.png

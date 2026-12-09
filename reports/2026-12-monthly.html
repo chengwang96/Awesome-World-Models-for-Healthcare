@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2026-12-monthly</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="reports/monthly-print.css" />
+</head>
+<body>
+<h1 id="医疗世界模型月报2026-年-12-月内部样稿">医疗世界模型月报（2026 年
+12 月，内部样稿）</h1>
+<blockquote>
+<p>数据口径：截至 2026-12-06，目录共 174 篇主列表论文。其中 12
+月已提交新增 5 篇，工作区另有 3
+篇待确认候选。正式发布前应移除“内部样稿”和“待确认”标记，并以提交后的目录重新生成统计。</p>
+</blockquote>
+<h2 id="1-本月数据条">1. 本月数据条</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目录论文总数</td>
+<td style="text-align: right;">174</td>
+</tr>
+<tr>
+<td>全目录 preprint / 正式中稿 / workshop / 被拒或撤稿</td>
+<td style="text-align: right;">139 / 29 / 4 / 2</td>
+</tr>
+<tr>
+<td>12 月已提交新增</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>12 月待确认候选</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>本月新增中正式中稿</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>本月新增中 preprint</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>目录覆盖的主状态</td>
+<td style="text-align: right;">9 类</td>
+</tr>
+<tr>
+<td>目录收录的数据集 / 基准 / 模拟器</td>
+<td style="text-align: right;">4 / 6 / 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：当前领域仍以 preprint 为主，正式中稿占比约
+17%。月报不应只报“新增多少篇”，还要同时报“其中多少篇经过同行评审、多少篇有外部验证”。</p>
+<h2 id="2-本月一句话判断">2. 本月一句话判断</h2>
+<p>12
+月上旬的增量集中在<strong>患者轨迹建模</strong>与<strong>解剖影像状态推断</strong>，手术机器人和细胞动力学本月没有新增；真正有外部验证的论文仍然很少，治疗条件
+rollout 的临床有效性仍是最大缺口。</p>
+<h2 id="3-五类-topic-的月度变化">3. 五类 topic 的月度变化</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th style="text-align: right;">已提交新增</th>
+<th style="text-align: right;">待确认</th>
+<th style="text-align: right;">本期合计</th>
+<th>本月代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>医学影像与放射</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td>VESALIUS、GeXCo</td>
+</tr>
+<tr>
+<td>纵向 EHR 与临床轨迹</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td>MedACE、Poetics、PedsFM</td>
+</tr>
+<tr>
+<td>治疗规划与临床决策</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>MedACE</td>
+</tr>
+<tr>
+<td>手术仿真与具身医疗</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>本月无新增</td>
+</tr>
+<tr>
+<td>计算生物与细胞动力学</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>本月无新增</td>
+</tr>
+</tbody>
+</table>
+<p>注：MedACE 同时计入“临床轨迹”和“治疗规划”，因此主题计数合计为
+9，去重后论文数为 8。</p>
+<p><strong>本月变化</strong>：新增集中在“患者状态如何随时间和证据更新”以及“稀疏影像如何推断未观察解剖”两个问题。手术方向没有新增，说明本月没有新的动作条件视频或机器人闭环证据。</p>
+<h2 id="4-证据成熟度">4. 证据成熟度</h2>
+<p>建议固定四级，等级描述证据强度，不评价论文质量：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>只有单步预测或生成，没有可执行的多步 rollout</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>在真实数据上完成回顾性 rollout 或模拟，但缺外部或前瞻验证</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>有独立外部队列、跨机构或前瞻性证据</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>真实临床或机器人闭环使用，并有结局验证</td>
+</tr>
+</tbody>
+</table>
+<p>本期新增论文的暂定分布：</p>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>等级</th>
+<th>依据</th>
+<th>主要缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MedACE</td>
+<td>L2</td>
+<td>MIMIC-IV 上的临床状态预测与闭环 agent 交互</td>
+<td>单一数据源，RL 训练出现失败/死亡风险上升</td>
+</tr>
+<tr>
+<td>Poetics</td>
+<td>L3</td>
+<td>UK Biobank 训练，MIMIC-IV 外部患者验证</td>
+<td>治疗条件状态转移仍是未来扩展</td>
+</tr>
+<tr>
+<td>PedsFM</td>
+<td>L2</td>
+<td>三家美国医院 PICU 轨迹，12 小时 rollout</td>
+<td>无独立外部医院验证，数据不公开</td>
+</tr>
+<tr>
+<td>VESALIUS</td>
+<td>L3</td>
+<td>13 个未参与训练的外部数据集与体内队列</td>
+<td>补采实验回顾性，疾病进展推演未评估</td>
+</tr>
+<tr>
+<td>GeXCo</td>
+<td>L2</td>
+<td>CT-RATE 与两个外部 CT 派生基准</td>
+<td>训练和评测均非真实采集胸片</td>
+</tr>
+<tr>
+<td>脑组织世界模型</td>
+<td>L2</td>
+<td>三个体内队列、ex vivo 组织学</td>
+<td>无时间动力学，个体 twin 仅在仿真验证</td>
+</tr>
+<tr>
+<td>ETHOS-flex</td>
+<td>L2</td>
+<td>MIMIC-IV 上的自回归轨迹生成</td>
+<td>单院、急性住院，未建模治疗动作</td>
+</tr>
+<tr>
+<td>VoxLQ</td>
+<td>L2</td>
+<td>ADNI 受试者不重叠测试</td>
+<td>只做区间内插值，不外推</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本期结论</strong>：新增中 2 篇达到 L3，6 篇为 L2，没有
+L4。对于面向临床决策的月报，这比“新增 8 篇”更重要。</p>
+<h2 id="5-数据集与准入">5. 数据集与准入</h2>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>规模</th>
+<th>模态与标签</th>
+<th>获取方式</th>
+<th>对世界模型的价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open-H-Embodiment</td>
+<td>约 750–780 小时，约 12 万条视频-运动学轨迹，4.5 TB</td>
+<td>手术/超声机器人视频 + kinematics</td>
+<td>CC-BY-4.0，公开</td>
+<td>动作条件手术世界模型、策略评估</td>
+</tr>
+<tr>
+<td>CT-RATE</td>
+<td>25,692 次扫描 / 21,304 患者，重建后 50,188 卷、约 1,430 万层</td>
+<td>胸部 3D CT + 报告</td>
+<td>公开，接受条款</td>
+<td>3D CT 生成、跨视角重建</td>
+</tr>
+<tr>
+<td>UK Biobank Imaging</td>
+<td>约 10 万–10.5 万参与者</td>
+<td>脑、心、腹 MRI，DXA，超声，EHR</td>
+<td>申请制，付费/审批</td>
+<td>多器官纵向患者状态、心脏数字孪生</td>
+</tr>
+<tr>
+<td>EchoNet-Dynamic</td>
+<td>10,030 段心尖四腔超声视频</td>
+<td>112×112 超声视频 + EF 等标注</td>
+<td>注册下载，非商业研究</td>
+<td>心动周期、视图条件建模</td>
+</tr>
+<tr>
+<td>ACDC</td>
+<td>150 例 cine MRI，100 训练 / 50 测试</td>
+<td>心脏 cine MRI + 分割</td>
+<td>CC BY-NC-SA 4.0</td>
+<td>心动周期、形变、时空插值</td>
+</tr>
+<tr>
+<td>BraTS 2024</td>
+<td>2,728 例多参数脑 MRI</td>
+<td>胶质瘤、脑膜瘤、儿童肿瘤</td>
+<td>注册/申请，非商业</td>
+<td>肿瘤演化、治疗条件 MRI 预测</td>
+</tr>
+<tr>
+<td>REAL-Colon</td>
+<td>60 段完整结肠镜，270 万帧，35 万框</td>
+<td>结肠镜视频 + 息肉标注</td>
+<td>CC BY 4.0</td>
+<td>相机控制生成、完整术程模拟</td>
+</tr>
+<tr>
+<td>Cholec80 / CholecT50</td>
+<td>80 / 50 段腹腔镜胆囊切除视频</td>
+<td>手术阶段、器械-动作-目标三元组</td>
+<td>申请制，研究用途</td>
+<td>手术阶段、动作条件预测</td>
+</tr>
+<tr>
+<td>MIMIC-IV</td>
+<td>36.4 万患者，54.6 万住院，9.4 万 ICU 停留</td>
+<td>EHR、生命体征、化验、用药</td>
+<td>PhysioNet 认证</td>
+<td>患者轨迹、治疗条件 rollout</td>
+</tr>
+</tbody>
+</table>
+<p><strong>准入判断</strong>：真正“可直接下载”的是
+Open-H、CT-RATE、ACDC、REAL-Colon；UK Biobank、MIMIC-IV、BraTS、Cholec
+需要申请或认证；PedsFM 这类三院 PICU
+数据不可公开。做月报时应把“公开”分成可直接下载、注册申请、受限不可得三档，否则研究者会低估数据门槛。</p>
+<h2 id="6-算力估算">6. 算力估算</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>代表工作</th>
+<th>最小可行</th>
+<th>推荐配置</th>
+<th>时间量级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EHR 患者轨迹小模型</td>
+<td>GRU/Transformer/JEPA</td>
+<td>1×24 GB</td>
+<td>1–2×40–80 GB</td>
+<td>数小时至 2 天</td>
+</tr>
+<tr>
+<td>2D/3D 医学影像模型</td>
+<td>分割、重建、扩散</td>
+<td>1×24–40 GB</td>
+<td>1–4×80 GB</td>
+<td>3–10 天</td>
+</tr>
+<tr>
+<td>心脏/超声视频世界模型</td>
+<td>EchoWorld</td>
+<td>1×80 GB 推理</td>
+<td>4×A100 训练</td>
+<td>约 14 小时</td>
+</tr>
+<tr>
+<td>3D CT 基础模型</td>
+<td>CT-CLIP</td>
+<td>1×80 GB 微调</td>
+<td>4×A100 80 GB</td>
+<td>数天至两周</td>
+</tr>
+<tr>
+<td>手术视频扩散微调</td>
+<td>Cosmos-H-Surgical-Simulator</td>
+<td>32 GB 推理</td>
+<td>8–64×80 GB</td>
+<td>数百至一万 GPU 小时</td>
+</tr>
+<tr>
+<td>细胞扰动世界模型</td>
+<td>Lingshu-Cell</td>
+<td>2–4×A800</td>
+<td>8–16×A800</td>
+<td>数天至两周</td>
+</tr>
+<tr>
+<td>通用解剖基础模型</td>
+<td>VESALIUS</td>
+<td>单 H200 可推理</td>
+<td>多机构大规模预训练</td>
+<td>非单实验室量级</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：多数“窄状态、短时程”的医疗世界模型，1–8 张
+40–80 GB GPU 可以启动；从零训练视频或通用解剖基础模型，才是 32–64 张以上
+GPU 的工程。月报应优先推荐“公开权重 + LoRA/适配”的路线。</p>
+<h2 id="7-本月新增资源">7. 本月新增资源</h2>
+<p>本月目录没有新增独立的 Datasets / Benchmarks / Simulators
+条目，但新增论文实际依赖了几个尚未进入 Resources 的关键资源：</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>本月用途</th>
+<th>当前状态</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-RATE</td>
+<td>GeXCo 的 3D CT 重建训练与评测</td>
+<td>未进入 README Resources</td>
+<td>下期补录，标注公开条款</td>
+</tr>
+<tr>
+<td>ADNI</td>
+<td>VoxLQ 的纵向脑 MRI 插值</td>
+<td>未进入 README Resources</td>
+<td>下期补录，标注申请制</td>
+</tr>
+<tr>
+<td>Open-H-Embodiment</td>
+<td>手术世界模型的长期底座</td>
+<td>已收录</td>
+<td>保持，补充 750–780 小时规模</td>
+</tr>
+<tr>
+<td>MIMIC-IV</td>
+<td>MedACE、Poetics、ETHOS-flex</td>
+<td>已收录</td>
+<td>保持，补充版本与认证要求</td>
+</tr>
+<tr>
+<td>PedsFM 三院 PICU 队列</td>
+<td>儿科轨迹建模</td>
+<td>不公开</td>
+<td>不收录为资源，仅在论文限制中说明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>编辑判断</strong>：Resources 目前只有 4
+个数据集，明显少于论文实际使用的数据源。下期应优先补
+CT-RATE、ADNI、EchoNet-Dynamic 和
+BraTS，否则月报的“数据集”栏目会失真。</p>
+<h2 id="8-下月观察清单">8. 下月观察清单</h2>
+<ol type="1">
+<li>是否出现真正报告<strong>闭环策略成功率</strong>或真实机器人转移的手术世界模型，而不只是视频保真度？</li>
+<li>临床轨迹模型是否开始在<strong>外部医院</strong>做治疗条件
+rollout，而不只是预测观察到的未来？</li>
+<li>解剖/影像世界模型是否从跨视角重建，推进到<strong>纵向疾病进展</strong>和干预响应？</li>
+<li>是否出现同时具备<strong>影像、纵向时间轴、治疗动作</strong>的公开数据集？这是当前最大的数据缺口。</li>
+<li>公开代码或权重的比例是否提升？当前目录仍有 117/174 篇为 Paper
+only。</li>
+</ol>
+</body>
+</html>

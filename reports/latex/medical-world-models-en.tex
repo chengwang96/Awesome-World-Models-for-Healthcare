@@ -1,0 +1,516 @@
+\documentclass[journal,a4paper,10pt]{IEEEtran}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.94]
+\setmonofont{Latin Modern Mono}[Scale=0.90]
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{flafter}
+\hypersetup{
+  hidelinks,
+  pdftitle={Medical World Models (2026.11): A Monthly Evidence Brief},
+  pdfauthor={Awesome World Models for Healthcare},
+  pdfsubject={Healthcare world models; monthly evidence brief}
+}
+\urlstyle{same}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{muted}{HTML}{575757}
+\definecolor{rule}{HTML}{B8B8B8}
+\definecolor{accent}{HTML}{244A64}
+\definecolor{amber}{HTML}{A9622A}
+\color{ink}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=footnotesize,labelfont={bf,sf},labelsep=quad,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\tabfont}{\fontsize{7.1}{8.5}\selectfont}
+\newcommand{\num}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\thead}[1]{{\sffamily\bfseries\fontsize{6.9}{8.2}\selectfont #1}}
+\newcommand{\tier}[1]{{\sffamily\bfseries\fontsize{6.9}{8.2}\selectfont #1}}
+\newcommand{\leveltag}[1]{{\sffamily\bfseries\fontsize{6.9}{8.2}\selectfont #1}}
+\newcommand{\grouphead}[1]{\multicolumn{3}{@{}l}{%
+  \sffamily\bfseries\fontsize{6.7}{8.0}\selectfont\color{accent}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\rowrule}{\specialrule{0.35pt}{2.2pt}{2.2pt}}
+
+\title{Medical World Models (2026.11):\\[2pt]
+A Monthly Evidence Brief}
+\author{\normalsize Awesome World Models for Healthcare\\
+\small November 2026}
+\markboth{Medical World Models · 2026.11}{Medical World Models · 2026.11}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\vspace{-18pt}
+% ===========================================================================
+% ===========================================================================
+\section{This Issue, Scope, and Counting Rules}
+
+This brief has two jobs. It records what changed in November 2026, and it
+states what that change does not establish. The cutoff is 30 November 2026.
+The month's catalog intake was broad but unevenly mature: 26 new catalog
+records carried November identifiers, of which 25 were preprints and one was a
+journal article. This issue examines eight representative additions in depth;
+the other records remain in the cumulative stock rather than being promoted to
+the issue frame. In evidentiary terms, the increment clusters around
+physiological state recovery and cross-cohort transport, but it does not move
+a more basic judgment: two external evaluations, six retrospective,
+single-source, or open-loop studies, and no closed-loop outcome study. The
+standing gap is a public benchmark that scores intervention choices against
+outcomes the model did not generate.
+
+\smallskip
+\begin{enumerate}
+  \item \textbf{Physiological and patient-trajectory models matured.} The sleep
+  latent-state model transfers to an independent PhysioNet cohort; the
+  multinational ageing model evaluates without refitting in ELSA and CHARLS.
+  Neither validates a prospective intervention.
+  \item \textbf{Surgical and cellular work stayed upstream.} KineState-SWAM
+  couples kinematics to future surgical video but remains open-loop; MitoWorld
+  and ReliFlow improve perturbation-conditioned state prediction without
+  wet-lab or clinical outcome validation.
+  \item \textbf{The evidence distribution did not move.} The increment contains
+  no L4 study. At the 30 November cutoff, 51 of 161 catalogue papers exposed
+  public code, weights, or a project, or 31.7\%.
+\end{enumerate}
+
+% ===========================================================================
+The catalog records world models defined by an executable transition. A paper
+enters the main list only when it supplies a medical or biological state, a
+learned evolution of that state, an operational rollout, and implemented
+evidence for the rollout. A fixed mechanistic simulator, a static
+representation, a standalone classifier, or a generative model used only as a
+pretraining objective does not qualify.
+
+Two counting frames appear throughout the brief. The \emph{issue frame}
+describes November activity: 26 records carrying November identifiers entered
+the catalog, of which eight are selected for close review. The L2/L3/L4
+distribution describes only those eight items. The \emph{catalog frame} is a
+stock at 2026-11-30: 161 main-list papers, comprising 127 preprints, 28 accepted
+papers, four workshop papers, and two rejected or withdrawn papers. The
+161-item count includes the month's 26 new records. The issue frame does not
+claim that the remaining records are weaker; it simply limits the evidence
+grading to eight representative papers. This is not a clean month-to-month
+publication comparison, because repository commits batch editorial work rather
+than measure publication volume.
+
+“Paper only” is a catalog-level count: 110 of 161 entries had no public code,
+weights, or project identified at the cutoff, while 51 did. L1--L4 are
+editorial judgments about evaluation strength; they do not rank novelty or
+engineering quality. “Paper only” is not proof that no public implementation
+exists. Finally, this is a brief about a moving public catalog, not a
+systematic review: search coverage, screening decisions, and metadata
+extraction remain human judgments, and the cutoff is fixed at 30 November 2026.
+
+\begin{table}[!tbp]
+\centering
+\caption{Issue-level increment (A) and cumulative catalog (B). Panel A describes
+November activity; Panel B is a snapshot at 2026-11-30, not a sum of monthly
+additions.}
+\label{tab:base}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+  >{\raggedleft\arraybackslash}r@{}}
+\toprule
+\multicolumn{2}{@{}l}{\makebox[0pt][l]{\rule{0pt}{9pt}}\thead{A\quad Issue increment, November 2026}}\\
+Issue papers reviewed & \num{8} papers\\
+New catalog records in month & \num{26} records\\
+Evidence-level distribution & L3 \num{2} / L2 \num{6} / L4 \num{0}\\
+\midrule
+\multicolumn{2}{@{}l}{\makebox[0pt][l]{\rule{0pt}{9pt}}\thead{B\quad Cumulative catalog, 2026-11-30}}\\
+Catalog papers in main list & \num{161} papers\\
+Preprint / accepted / workshop / rejected & \num{127} / \num{28} / \num{4} / \num{2}\\
+Paper only / public code, weights, or project & \num{110} / \num{51}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  arrow/.style={-{Latex[length=1.3mm,width=0.9mm]}}]
+  \useasboundingbox (0,-15.5) rectangle (159,10.5);
+  \draw[accent,line width=1.8pt,line cap=round,arrow]
+    (23.6,0) -- (57.4,0);
+  \draw[amber,line width=1.5pt,line cap=round,dash pattern=on 2.4pt off 1.2pt,arrow]
+    (62.6,0) -- (96.4,0);
+  \draw[ink!35,line width=1.2pt,line cap=round,dash pattern=on 0.6pt off 1.5pt,arrow]
+    (101.6,0) -- (135.4,0);
+  \foreach \x/\n/\stage/\desc/\status/\fillc/\numc/\statusc in {%
+    21/1/Observation/incomplete image or record/supported/accent/white/accent,%
+    60/2/Latent state/recover anatomy or physiology/supported/accent/white/accent,%
+    99/3/Rollout/advance under action/thin/amber/white/amber,%
+    138/4/Outcome/score against observed endpoints/absent/white/ink!55/ink!40} {
+    \fill[\fillc] (\x,0) circle (1.9);
+    \draw[ink!35,line width=0.45pt] (\x,0) circle (1.9);
+    \node[text=\numc,font=\sffamily\bfseries\fontsize{6.4}{7.2}\selectfont]
+      at (\x,0) {\n};
+    \node[anchor=south,text=ink,
+      font=\sffamily\bfseries\fontsize{7.8}{9.0}\selectfont] at (\x,4.4) {\stage};
+    \node[anchor=north,text=\statusc,
+      font=\sffamily\bfseries\fontsize{6.4}{7.6}\selectfont] at (\x,-3.0) {\status};
+    \node[anchor=north,text=muted,text width=38mm,align=center,
+      font=\fontsize{6.6}{8.0}\selectfont] at (\x,-5.7) {\desc};
+  }
+\end{tikzpicture}
+\caption{\textbf{The evidence chain stops before the decision.} The reviewed
+work makes observation and latent-state recovery more credible; action
+conditioning remains in-model, and outcome scoring has no independent anchor.
+Line style and color encode ordinal evidence strength, not a continuous score.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{November Additions}
+
+Table~\ref{tab:topic} groups the eight reviewed papers by topic. KineState-SWAM
+links surgical action to scene evolution; the physiology, patient-trajectory,
+and cellular items span five further topics. The table is a reading map, not a
+census of all 26 November records.
+
+\begin{table}[!tbp]
+\centering
+\caption{Topic composition of the eight November papers reviewed in this issue.
+TWICE is assigned to treatment planning and the ageing model to longitudinal
+trajectories, so each paper is counted once.}
+\label{tab:topic}
+\tabfont
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+  >{\centering\arraybackslash}c@{}}
+\toprule
+\thead{Topic} & \thead{Papers}\\
+\rowrule
+{\fontsize{7.0}{8.4}\selectfont Medical imaging and radiology} & \num{0}\,*\\
+{\fontsize{7.0}{8.4}\selectfont Longitudinal EHR and trajectories} & \num{3}\\
+{\fontsize{7.0}{8.4}\selectfont Treatment planning and decision support} & \num{1}\\
+{\fontsize{7.0}{8.4}\selectfont Surgical simulation and embodiment} & \num{1}\\
+{\fontsize{7.0}{8.4}\selectfont Computational biology and cell dynamics} & \num{3}\\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\raggedright\fontsize{6.6}{7.8}\selectfont * No imaging paper is among the
+eight selected for review; imaging records are still present in the cumulative
+stock.\par}
+\end{table}
+
+The strongest evidence in the increment is about state recovery and transport.
+The sleep model maps EEG into a two-dimensional latent state and predicts the
+next ten minutes; its 70.32\% four-class accuracy on 943 PhysioNet participants
+is a genuine cross-cohort result, although the evaluation remains retrospective
+and the perturbation analysis is not a prospective intervention. The
+multinational ageing model is trained on HRS and evaluated without refitting in
+ELSA and CHARLS; that supports transportability of its latent dynamics, but the
+action effects are learned from observational cohorts and are not identified
+causal effects.
+
+The clinical-trajectory cluster is broader than it is deep. TWICE models ICU
+event streams and can write hypothetical treatments into a record, but opposite
+treatments moved target forecasts like the correct treatment. InterGenEHR+
+generates plausible longitudinal records but is not a counterfactual simulator.
+Two other November records illustrate the same limit: OICycle~\cite{fartiyal2026oicycle} updates a belief
+state from observations and interventions but mixes physiology with clinician
+behavior; ICare-DT~\cite{li2026icaredt} evaluates external ICU transfer, yet its treatment-response
+experiments are semi-synthetic. Each item improves forecasting or interaction,
+and none establishes intervention benefit.
+
+Surgical and cellular work stays upstream of outcome validation. KineState-SWAM
+couples predicted joint trajectories to future surgical video over 17 tasks, but
+its evaluation is open-loop. ReliFlow, LIFT~\cite{yang2026lift}, MitoWorld, and CellCanon improve
+perturbation-conditioned or snapshot-based cell-state prediction; their evidence
+is computational, retrospective, or limited to held-out conditions.
+
+% ===========================================================================
+\section{Evidence, Reproducibility, and External Validity}
+
+The four-level scale below evaluates evidence, not ambition. It is deliberately
+conservative: “external” requires an independent cohort, not merely a held-out
+split from the same institution.
+
+\begin{table}[H]
+\centering
+\caption{Evidence maturity used in this review.}
+\label{tab:levels}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\centering\arraybackslash}p{8mm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.25\columnwidth}@{}}
+\toprule
+\thead{Level} & \thead{Operational definition} & \thead{What it licenses}\\
+\rowrule
+L1 & Single-step prediction or generation; no executable rollout & Output claim, not dynamics\\
+L2 & Retrospective multi-step rollout on real data; no external validation & Internal feasibility\\
+L3 & Independent external cohort, cross-institution, or prospective evidence & Transportability\\
+L4 & Real clinical or robotic closed loop with outcome evaluation & Operational efficacy\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:evidence} applies that scale to the eight November items. The
+caveat after each arrow is the strongest limitation that survives the paper's
+own evidence.
+
+\begin{table}[H]
+\centering
+\caption{Provisional evidence placement. Level describes evaluation strength,
+not paper quality. The caveat prevents a stronger claim.}
+\label{tab:evidence}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}
+  >{\centering\arraybackslash}p{0.075\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{Work} & \thead{Level} & \thead{Evidence $\rightarrow$ caveat}\\
+\rowrule
+KineState-SWAM~\cite{zhou2026kinestate} & \leveltag{L2} &
+5,255 dVRK clips, 17 tasks $\rightarrow$ open-loop, no robot transfer.\\
+ReliFlow~\cite{david2026reliflow} & \leveltag{L2} &
+Condition-disjoint perturbation splits $\rightarrow$ no wet-lab validation.\\
+MitoWorld~\cite{long2026mitoworld} & \leveltag{L2} &
+325 held-out MitoCheck tracks $\rightarrow$ retrospective, one screen.\\
+CellCanon~\cite{liang2026cellcanon} & \leveltag{L2} &
+339 drug-disjoint SciPlex3 conditions $\rightarrow$ simulated feedback.\\
+TWICE~\cite{lyu2026twice} & \leveltag{L2} &
+One health system, 19 outcomes $\rightarrow$ opposite treatments behave similarly.\\
+InterGenEHR+~\cite{yang2026intergenehr} & \leveltag{L2} &
+874 Duke--Emory patients $\rightarrow$ observational, no external hospital.\\
+\midrule
+Sleep latent state~\cite{zhang2026sleep} & \leveltag{L3} &
+943 external PhysioNet participants $\rightarrow$ retrospective, no stimulation trial.\\
+Multinational ageing~\cite{wu2026ageing} & \leveltag{L3} &
+HRS training, ELSA and CHARLS external evaluation $\rightarrow$ observational actions.\\
+\midrule
+L4 & \multicolumn{2}{@{}l}{\itshape No November item reaches this level.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The sleep and ageing models reach L3 through independent external evaluation.
+The other six reviewed additions are retrospective, single-source, or
+open-loop. No addition in this issue reaches L4. This distribution matters more
+than the headline count of eight: a model that forecasts a plausible trajectory
+has not, by itself, demonstrated intervention benefit. \emph{Reproducibility} is
+the same problem seen from the data side: at the cutoff, four representative
+resources are directly downloadable; five require registration or ethics
+approval; one is effectively closed (Table~\ref{tab:data}). A paper trained on
+a closed ICU or hospital cohort cannot be reproduced by an independent academic
+group, regardless of its architecture.
+
+\begin{table}[H]
+\centering
+\caption{Representative data resources and access tiers. A: direct download;
+B: registration or approval; C: restricted.}
+\label{tab:data}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.26\columnwidth}
+  >{\centering\arraybackslash}p{0.07\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{Resource} & \thead{Tier} & \thead{Scale, modality, access}\\
+\rowrule
+Open-H-Embodiment & \tier{A} & 750--780 h; 120k trajectories; 4.5 TB; CC-BY-4.0\\
+CT-RATE & \tier{A} & 25,692 scans, 50,188 volumes; public terms\\
+ACDC & \tier{A} & 150 cine-MRI cases; CC BY-NC-SA 4.0\\
+REAL-Colon & \tier{A} & 60 colonoscopies, 2.7M frames; CC BY 4.0\\
+\midrule
+EchoNet-Dynamic & \tier{B} & 10,030 echo videos; registration, non-commercial\\
+BraTS 2024 & \tier{B} & 2,728 brain MRI cases; registration/application\\
+Cholec80/CholecT50 & \tier{B} & 80/50 surgical videos; research application\\
+UK Biobank Imaging & \tier{B} & 100k--105k participants; paid application\\
+MIMIC-IV & \tier{B} & 364k patients, 94k ICU stays; credentialing\\
+\midrule
+TWICE ICU cohort & \tier{C} & One health system; not public\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Most narrow, short-horizon medical world models can be started with one to eight
+40--80 GB GPUs. The exceptions are video diffusion, 3D foundation models, and
+general anatomical models trained across institutions. For a first project,
+public weights plus adaptation remains the rational default.
+
+\begin{table}[H]
+\centering
+\caption{Order-of-magnitude compute envelopes. These are planning estimates,
+not benchmark measurements.}
+\label{tab:compute}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.205\columnwidth}
+  >{\raggedright\arraybackslash}p{0.17\columnwidth}
+  >{\raggedright\arraybackslash}p{0.25\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{Target} & \thead{Minimum} & \thead{Recommended} & \thead{Time}\\
+\rowrule
+EHR trajectory & 1$\times$24 GB & 1--2$\times$40--80 GB & Hours--2 d\\
+2D/3D imaging & 1$\times$24--40 GB & 1--4$\times$80 GB & 3--10 d\\
+Cardiac video & 1$\times$80 GB & 4$\times$A100 & ~14 h\\
+3D CT model & 1$\times$80 GB & 4$\times$A100 80 GB & Days--2 wk\\
+Surgical diffusion & 32 GB infer. & 8--64$\times$80 GB & $10^2$--$10^4$ GPU-h\\
+Cellular model & 2--4$\times$A800 & 8--16$\times$A800 & Days--2 wk\\
+General anatomy & Single H200 & Multi-site pretrain & Not one lab\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+\section{Trends, Missing Evidence, and Conclusion}
+
+Three longer-run patterns sit behind this month's increment. First, the catalog
+has become broad but unevenly evidenced: it spans imaging, EHR trajectories,
+treatment planning, surgery, and cellular dynamics, yet the November evidence
+table contains no L4 item and only two L3 items. Breadth in topics has not
+produced breadth in outcome validation. Second, the strongest November work
+improves state \emph{recovery} and cross-cohort transport. That is a genuine
+capability, but it is upstream of the decision problem. A model that forecasts
+a plausible physiological trajectory has not shown that an intervention changes
+the future in the way the model predicts.
+
+Third, access remains a structural constraint rather than a footnote. Of the
+representative resources in Table~\ref{tab:data}, four are directly
+downloadable, five require registration or approval, and one is closed. The
+same asymmetry appears in code: 110 of 161 catalog entries are paper-only.
+These facts limit what an independent group can reproduce even when the method
+is otherwise well specified.
+
+The most important missing evidence is not another paper. It is a public
+benchmark in which a learned model must choose among interventions, roll out
+the chosen state, and be scored on an outcome the model did not generate. Table
+~\ref{tab:evidence} makes the distinction visible: TWICE can write hypothetical
+treatments into an ICU record, but opposite treatments behave similarly;
+InterGenEHR+ generates plausible trajectories, but not counterfactual ones;
+KineState-SWAM predicts action-conditioned video, but not closed-loop robot
+success. None of these combines the three elements required for a
+clinical-benefit claim.
+
+\begin{table}[H]
+\centering
+\caption{What the November increment does and does not establish. The final
+column is the claim a reader may make without further evidence.}
+\label{tab:claims}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.24\columnwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.25\columnwidth}@{}}
+\toprule
+\thead{Question} & \thead{November evidence} & \thead{Permitted claim}\\
+\rowrule
+State recovery & Sleep EEG is mapped to a two-dimensional latent state & Latent physiology is forecastable in studied cohorts.\\
+Trajectory forecasting & TWICE and ICare-DT model ICU event streams & Short-horizon forecasting is feasible.\\
+Action conditioning & TWICE writes treatments; KineState uses kinematics & In-model simulation only; no causal treatment effect.\\
+External validation & Sleep and ageing models reach L3 & Transportability is plausible for those cohorts.\\
+Outcome validation & No item reaches L4 & No clinical or robotic efficacy claim.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The next issue should resolve five questions that this increment leaves open:
+\begin{enumerate}
+  \item Can a surgical world model report closed-loop policy success or real
+  robot transfer, rather than only video fidelity?
+  \item Can a clinical trajectory model run treatment-conditioned rollout in a
+  genuinely external hospital?
+  \item Can a physiological latent-state model move from forecasting to a
+  prospective, randomized intervention test?
+  \item Can a public dataset pair longitudinal records and treatment actions at
+  usable scale without relying on semi-synthetic response labels?
+  \item Can the share of papers with public code, weights, or a project rise
+  above the current 31.7\%?
+\end{enumerate}
+
+Until the first four are answered with independent outcome data, “treatment
+planning” should be read as an in-model planning claim, not a clinical benefit
+claim. The fifth is an enabling condition: without shared code, weights, and
+access routes, even a convincing result remains difficult to audit.
+
+November 2026 strengthened the observation-to-state and cross-cohort transport
+links in medical world modeling. It did not strengthen the
+state-to-action-to-outcome link. The increment is therefore best read as
+progress in representation and forecasting, not as evidence of clinical
+efficacy. The field's next meaningful step is a benchmark and data resource
+that make intervention choice, rollout, and independent outcome scoring
+inseparable.
+\begingroup\renewcommand{\refname}{}
+\section*{References}
+\footnotesize
+\begin{thebibliography}{10}
+\bibitem{zhang2026sleep}
+G. Zhang, L. Li, and H. Yu, ``Forecasting human sleep dynamics with a
+latent-state framework,'' bioRxiv, 2026.
+
+\bibitem{wu2026ageing}
+J. Wu \emph{et al.}, ``A world model for longitudinal health-trajectory
+prediction in older adults across multinational cohorts,'' arXiv:2611.28175,
+2026.
+
+\bibitem{lyu2026twice}
+Z. Lyu \emph{et al.}, ``TWICE: Toward a digital twin of ICU patients with a
+generative event model for forecasting trajectories and simulating treatment
+response,'' arXiv:2611.27028, 2026.
+
+\bibitem{yang2026intergenehr}
+Y. Yang \emph{et al.}, ``InterGenEHR+: An interactive framework for natural
+language-conditioned generation of longitudinal patient trajectories,''
+arXiv:2611.33788, 2026.
+
+\bibitem{zhou2026kinestate}
+R. Zhou \emph{et al.}, ``KineState-SWAM: A surgical world action model with
+explicit kinematics and causal interaction dynamics,'' arXiv:2611.28871, 2026.
+
+\bibitem{david2026reliflow}
+J. David \emph{et al.}, ``ReliFlow: Reliability-calibrated residual transport
+for combinatorial single-cell perturbation prediction,'' arXiv:2611.23999,
+2026.
+
+\bibitem{long2026mitoworld}
+T. Long \emph{et al.}, ``MitoWorld: A stochastic world model of the single-cell
+cycle under genetic perturbation,'' arXiv:2611.23953, 2026.
+
+\bibitem{liang2026cellcanon}
+Z. Liang \emph{et al.}, ``CellCanon: An agentic cellular world model for
+prediction, explanation, and observation-driven updating,'' arXiv:2611.05890,
+2026.
+
+\bibitem{fartiyal2026oicycle}
+J. Fartiyal \emph{et al.}, ``OICycle: Observe, infer, and intervene cycle for
+belief-state learning in longitudinal clinical decision making,''
+arXiv:2611.22826, 2026.
+
+\bibitem{li2026icaredt}
+Y. Li \emph{et al.}, ``ICare-DT: A digital twin for continuous forecasting of
+intensive care patients,'' arXiv:2611.09712, 2026.
+
+\bibitem{yang2026lift}
+B. Yang \emph{et al.}, ``LIFT: Latent flow matching for probabilistic cell fate
+dynamics with single cell snapshots,'' arXiv:2611.25917, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

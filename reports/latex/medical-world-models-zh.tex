@@ -1,0 +1,463 @@
+\documentclass[journal,a4paper,10pt]{IEEEtran}
+
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.94]
+\setmonofont{Latin Modern Mono}[Scale=0.90]
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{balance}
+\hypersetup{
+  hidelinks,
+  pdftitle={医学世界模型（2026.11）：月度证据简报},
+  pdfauthor={Awesome World Models for Healthcare},
+  pdfsubject={医疗世界模型；月度证据简报}
+}
+\urlstyle{same}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{muted}{HTML}{575757}
+\definecolor{rule}{HTML}{B8B8B8}
+\definecolor{accent}{HTML}{244A64}
+\definecolor{amber}{HTML}{A9622A}
+\color{ink}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\captionsetup{font=footnotesize,labelfont={bf,sf},labelsep=quad,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\renewcommand{\refname}{参考文献}
+
+\newcommand{\tabfont}{\fontsize{7.0}{8.7}\selectfont}
+\newcommand{\num}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\thead}[1]{{\sffamily\bfseries\fontsize{6.9}{8.4}\selectfont #1}}
+\newcommand{\tier}[1]{{\sffamily\bfseries\fontsize{7.0}{8.4}\selectfont #1}}
+\newcommand{\leveltag}[1]{{\sffamily\bfseries\fontsize{7.0}{8.4}\selectfont #1}}
+\newcommand{\grouphead}[1]{\multicolumn{3}{@{}l}{%
+  \sffamily\bfseries\fontsize{6.7}{8.2}\selectfont\color{accent}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\rowrule}{\specialrule{0.35pt}{2.2pt}{2.2pt}}
+
+\title{医学世界模型（2026.11）：\\[2pt]
+月度证据简报}
+\author{\normalsize Awesome World Models for Healthcare\\
+\small 2026 年 11 月期}
+\markboth{医学世界模型 · 2026.11}{医学世界模型 · 2026.11}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\vspace{-18pt}
+% ===========================================================================
+% ===========================================================================
+\section{本期结论与收录口径}
+
+本简报有两个任务：记录 2026 年 11 月发生了什么，并说明这些变化没有证明什么。
+统计日固定为 2026 年 11 月 30 日。本月目录新增记录不少，但证据成熟度参差：
+带 11 月标识的新增记录共 26 条，其中 25 条预印本、1 条正式中稿。
+本期深入讨论其中八项代表工作；其余记录留在累计存量中，不纳入本期证据分级。
+在证据层面，增量集中在生理状态恢复与跨队列迁移，但没有改变一个更基本的判断：
+两项外部评估、六项回顾性、单一数据源或开环研究、零项闭环结局研究。仍然缺少的，
+是一个用模型未生成的结局来评价干预选择的公开基准。
+
+\smallskip
+\begin{enumerate}
+  \item \textbf{生理与患者轨迹模型有进展。} 睡眠潜状态模型迁移到独立 PhysioNet
+  队列；跨国老龄轨迹模型在 ELSA 与 CHARLS 中不重训评估。两者都没有前瞻干预验证。
+  \item \textbf{手术与细胞工作仍在上游。} KineState-SWAM 把运动学与未来手术视频耦合，
+  但仍是开环；MitoWorld 与 ReliFlow 改善扰动条件下的状态预测，没有湿实验或临床结局验证。
+  \item \textbf{证据分布没有变化。} 本期没有 L4 研究；截至 11 月 30 日，
+  161 篇目录论文中有 51 篇公开代码、权重或项目，占 31.7\%。
+\end{enumerate}
+
+本目录是经过策展的窄口径集合，不是通用医学 AI 列表。一篇工作进入主列表，
+必须同时具备医学情境、明确的医学或生物状态、可学习的可执行状态转移、
+可运行的推演，以及针对该推演的已实现证据。固定机制模拟器、静态表征、
+独立分类器，或只把生成模型用作预训练目标的工作，都不符合收录标准。
+仅因作者自称“世界模型”或“数字孪生”也不足以入选。
+
+全文出现两套计数口径。\emph{本期口径}描述 11 月活动：带 11 月标识的 26 条记录
+进入目录，其中八项被选中深入评阅，L2/L3/L4 分布只描述这八项。
+\emph{目录口径}是截至 2026-11-30 的存量：161 篇主列表论文，其中预印本 127 篇、
+正式中稿 28 篇、workshop 4 篇、被拒或撤稿 2 篇。161 篇已包含本月 26 条新增记录；
+未进入八项评阅不等于证据更弱，只是本期证据分级只覆盖这八项。这个提交节奏也不是
+严格的月度环比，因为每次提交的条目数取决于编辑批次，而不是发表量。
+
+“仅论文”是目录级统计：161 篇中有 110 篇在统计日未识别到公开代码、权重或项目，
+51 篇有公开代码、权重或项目。L1--L4 是编辑对验证强度的判断，不评价新颖性或工程质量；
+“仅论文”不证明公开实现不存在。最后，本简报追踪的是不断变化的公开目录，不是系统综述：
+检索覆盖、筛选决定与元数据抽取仍含人工判断，统计日固定为 2026 年 11 月 30 日。
+
+\begin{table}[H]
+\centering
+\caption{本期增量（A）与累计目录（B）。A 描述 11 月活动；B 是截至 2026-11-30
+的累计快照，不是各月新增的简单相加。}
+\label{tab:base}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+  >{\raggedleft\arraybackslash}r@{}}
+\toprule
+\multicolumn{2}{@{}l}{\makebox[0pt][l]{\rule{0pt}{9pt}}\thead{A\quad 本期增量，2026 年 11 月}}\\
+本期评阅论文 & \num{8} 篇\\
+本月新增目录记录 & \num{26} 篇\\
+证据等级分布 & L3 \num{2} / L2 \num{6} / L4 \num{0}\\
+\midrule
+\multicolumn{2}{@{}l}{\makebox[0pt][l]{\rule{0pt}{9pt}}\thead{B\quad 累计目录，2026-11-30}}\\
+目录主列表论文 & \num{161} 篇\\
+预印本 / 正式中稿 / workshop / 被拒或撤稿 & \num{127} / \num{28} / \num{4} / \num{2}\\
+仅论文 / 有公开代码、权重或项目 & \num{110} / \num{51}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{本期新增}
+
+表~\ref{tab:topic} 把本期评阅的八篇论文按主题分组。KineState-SWAM 连接手术动作
+与场景演化，其余生理、患者轨迹与细胞工作分布在另外四个主题。该表是阅读地图，
+不是对全部 26 条 11 月记录的普查。
+
+\begin{table}[!tbp]
+\centering
+\caption{本期八篇论文的主题构成。TWICE 归入治疗规划，老龄轨迹模型归入纵向 EHR，
+每篇只计一次。}
+\label{tab:topic}
+\tabfont
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+  >{\centering\arraybackslash}c@{}}
+\toprule
+\thead{主题} & \thead{论文数}\\
+\rowrule
+{\fontsize{7.0}{8.4}\selectfont 医学影像与放射} & \num{0}\,*\\
+{\fontsize{7.0}{8.4}\selectfont 纵向 EHR 与轨迹} & \num{3}\\
+{\fontsize{7.0}{8.4}\selectfont 治疗规划与决策支持} & \num{1}\\
+{\fontsize{7.0}{8.4}\selectfont 手术仿真与具身医疗} & \num{1}\\
+{\fontsize{7.0}{8.4}\selectfont 计算生物与动力学} & \num{3}\\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\raggedright\fontsize{6.8}{8.0}\selectfont * 本期八项代表工作中没有影像论文；
+影像记录仍在累计目录中。\par}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  arrow/.style={-{Latex[length=1.3mm,width=0.9mm]}}]
+  \useasboundingbox (0,-15.5) rectangle (159,10.5);
+  \draw[accent,line width=1.8pt,line cap=round,arrow]
+    (23.6,0) -- (57.4,0);
+  \draw[amber,line width=1.5pt,line cap=round,dash pattern=on 2.4pt off 1.2pt,arrow]
+    (62.6,0) -- (96.4,0);
+  \draw[ink!35,line width=1.2pt,line cap=round,dash pattern=on 0.6pt off 1.5pt,arrow]
+    (101.6,0) -- (135.4,0);
+  \foreach \x/\n/\stage/\desc/\status/\fillc/\numc/\statusc in {%
+    21/1/观察/不完整影像或记录/较强/accent/white/accent,%
+    60/2/潜在状态/恢复当前解剖或生理状态/较强/accent/white/accent,%
+    99/3/动作推演/在动作条件下向前推进/薄弱/amber/white/amber,%
+    138/4/结局核验/与真实观测结局计分/缺失/white/ink!55/ink!40} {
+    \fill[\fillc] (\x,0) circle (1.9);
+    \draw[ink!35,line width=0.45pt] (\x,0) circle (1.9);
+    \node[text=\numc,font=\sffamily\bfseries\fontsize{6.4}{7.2}\selectfont]
+      at (\x,0) {\n};
+    \node[anchor=south,text=ink,
+      font=\sffamily\bfseries\fontsize{7.8}{9.0}\selectfont] at (\x,4.4) {\stage};
+    \node[anchor=north,text=\statusc,
+      font=\sffamily\bfseries\fontsize{6.4}{7.6}\selectfont] at (\x,-3.0) {\status};
+    \node[anchor=north,text=muted,text width=38mm,align=center,
+      font=\fontsize{6.6}{8.0}\selectfont] at (\x,-5.7) {\desc};
+  }
+\end{tikzpicture}
+\caption{\textbf{证据链止于决策之前。}本期工作把“观察”与“潜在状态”两环做得更可信；
+“动作推演”只有模型内证据，“结局核验”仍无独立计分。线型与颜色表示证据强度的定性差异，
+不是连续评分。}
+\label{fig:pipeline}
+\end{figure*}
+
+本期最强的证据是关于状态恢复与跨队列迁移。睡眠模型把 EEG 映射为二维潜在状态，
+预测未来十分钟；在 943 名 PhysioNet 参与者上取得 70.32\% 四分类准确率，
+这是真实的跨队列结果，但评价仍是回顾性的，扰动分析也不等于前瞻干预。
+跨国老龄轨迹模型在 HRS 上训练，在 ELSA 与 CHARLS 中不重训评估；
+这支持其潜在动力学的可迁移性，但其动作效应来自观察性队列，并非已识别的因果效应。
+
+临床轨迹一簇则宽而不深。TWICE 建模 ICU 事件流，并能把假设治疗写入记录，
+但相反治疗对目标预测的移动与正确治疗相近。InterGenEHR+ 生成可信的纵向记录，
+但不是反事实模拟器。11 月另外两条记录也显示同一限制：OICycle~\cite{fartiyal2026oicycle}
+从观察与干预更新信念状态，却混合了生理动态与临床医生行为；ICare-DT~\cite{li2026icaredt} 评估了外部 ICU 迁移，
+其治疗响应实验仍是半合成。这些工作改善了预测或交互，没有一项证明干预获益。
+
+手术与细胞工作仍停留在结局验证上游。KineState-SWAM 在 17 项任务上把预测关节轨迹
+与未来手术视频耦合，但评价是开环的。ReliFlow、LIFT~\cite{yang2026lift}、MitoWorld 与 CellCanon
+改善扰动条件或快照条件下的细胞状态预测；证据仍为计算性、回顾性，
+或仅限于留出条件。
+
+% ===========================================================================
+\section{证据、可复现性与外部有效性}
+
+下文四级量表评价证据，而非科学野心。分级刻意保守：“外部”必须是独立队列，
+不能只是同机构的留出集。
+
+\begin{table}[H]
+\centering
+\caption{证据成熟度。}
+\label{tab:levels}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\centering\arraybackslash}p{8mm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.23\columnwidth}@{}}
+\toprule
+\thead{等级} & \thead{可操作定义} & \thead{可支持的主张}\\
+\rowrule
+L1 & 只有单步预测或生成，无可执行推演 & 输出主张，不涉及动力学\\
+L2 & 在真实数据上完成回顾性多步推演，无外部验证 & 内部可行性\\
+L3 & 独立外部队列、跨机构或前瞻性证据 & 可迁移性\\
+L4 & 真实临床或机器人闭环，并有结局评价 & 运行有效性\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表~\ref{tab:evidence} 将这套量表用于本期八项工作。每条箭头后的限制，
+是论文自身证据无法排除的最强限制。
+
+\begin{table}[H]
+\centering
+\caption{本期八项工作的暂定证据定位。等级评价验证强度，不评价论文质量。}
+\label{tab:evidence}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}
+  >{\centering\arraybackslash}p{0.07\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{工作} & \thead{等级} & \thead{证据 $\rightarrow$ 限制}\\
+\rowrule
+KineState-SWAM~\cite{zhou2026kinestate} & \leveltag{L2} &
+5,255 段 dVRK 视频、17 项任务 $\rightarrow$ 开环，无机器人迁移。\\
+ReliFlow~\cite{david2026reliflow} & \leveltag{L2} &
+条件不重叠扰动划分 $\rightarrow$ 无湿实验验证。\\
+MitoWorld~\cite{long2026mitoworld} & \leveltag{L2} &
+325 条留出 MitoCheck 轨迹 $\rightarrow$ 单屏幕、回顾性。\\
+CellCanon~\cite{liang2026cellcanon} & \leveltag{L2} &
+339 个药物不重叠 SciPlex3 条件 $\rightarrow$ 反馈为模拟。\\
+TWICE~\cite{lyu2026twice} & \leveltag{L2} &
+单一医疗系统、19 项结局 $\rightarrow$ 相反治疗行为相近。\\
+InterGenEHR+~\cite{yang2026intergenehr} & \leveltag{L2} &
+874 名 Duke--Emory 患者 $\rightarrow$ 观察性，无外部医院。\\
+\midrule
+睡眠潜状态~\cite{zhang2026sleep} & \leveltag{L3} &
+943 名外部 PhysioNet 参与者 $\rightarrow$ 回顾性，无刺激试验。\\
+跨国老龄轨迹~\cite{wu2026ageing} & \leveltag{L3} &
+HRS 训练，ELSA 与 CHARLS 外部评估 $\rightarrow$ 动作仍为观察性。\\
+\midrule
+L4 & \multicolumn{2}{@{}l}{\itshape 本期没有达到该等级的工作。}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+睡眠与老龄模型通过独立外部评估达到 L3；其余六项仍为回顾性、单一数据源或开环，
+本期没有 L4。这个分布比“评阅八篇”的标题数字更重要：能预测一条看似合理的轨迹，
+并不等于证明干预获益。\emph{可复现性}是同一问题的另一面：截至统计日，代表性资源中
+四项可直接下载，五项需注册或伦理审批，一项实质封闭（表~\ref{tab:data}）。
+基于封闭 ICU 或医院队列训练的论文，无论架构如何，独立学术团队都无法复现。
+
+\begin{table}[H]
+\centering
+\caption{代表性数据资源与准入层级。A：直接下载；B：注册或审批；C：受限。}
+\label{tab:data}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.26\columnwidth}
+  >{\centering\arraybackslash}p{0.07\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{资源} & \thead{层级} & \thead{规模、模态与获取方式}\\
+\rowrule
+Open-H-Embodiment & \tier{A} & 750--780 h；12 万条轨迹；4.5 TB；CC-BY-4.0\\
+CT-RATE & \tier{A} & 25,692 次扫描、50,188 卷；公开条款\\
+ACDC & \tier{A} & 150 例 cine MRI；CC BY-NC-SA 4.0\\
+REAL-Colon & \tier{A} & 60 段结肠镜、270 万帧；CC BY 4.0\\
+\midrule
+EchoNet-Dynamic & \tier{B} & 10,030 段超声；注册，非商业\\
+BraTS 2024 & \tier{B} & 2,728 例脑 MRI；注册或申请\\
+Cholec80 / CholecT50 & \tier{B} & 80 / 50 段手术视频；研究申请\\
+UK Biobank Imaging & \tier{B} & 10 万--10.5 万人；付费申请\\
+MIMIC-IV & \tier{B} & 36.4 万患者、9.4 万 ICU 停留；认证\\
+\midrule
+TWICE ICU 队列 & \tier{C} & 单一医疗系统；不公开\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+多数“窄状态、短时程”的医疗世界模型，可用 1--8 张 40--80 GB GPU 启动。
+例外是视频扩散、3D 基础模型与跨机构训练的通用解剖模型。对首次进入该方向的研究者，
+公开权重加适配仍是更理性的默认路线。
+
+\begin{table}[H]
+\centering
+\caption{算力量级估计。表中是规划量级，不是统一基准测试结果。}
+\label{tab:compute}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}
+  >{\raggedright\arraybackslash}p{0.19\columnwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{目标} & \thead{最小规模} & \thead{推荐规模 / 时间}\\
+\rowrule
+EHR 轨迹 & 1$\times$24 GB & 1--2$\times$40--80 GB / 数小时--2 天\\
+2D/3D 影像 & 1$\times$24--40 GB & 1--4$\times$80 GB / 3--10 天\\
+心脏视频 & 1$\times$80 GB & 4$\times$A100 / 约 14 小时\\
+3D CT 模型 & 1$\times$80 GB & 4$\times$A100 / 数天--2 周\\
+手术扩散 & 32 GB 推理 & 8--64$\times$80 GB / $10^2$--$10^4$ GPU 小时\\
+细胞扰动 & 2--4$\times$A800 & 8--16$\times$A800 / 数天--2 周\\
+通用解剖 & 单 H200 & 多机构预训练 / 非单一实验室\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+\section{趋势、缺失证据与结论}
+
+本月小增量背后有三个较长期的结构性事实。第一，目录在主题上已经铺开，
+但证据分布并不均衡：影像、EHR 轨迹、治疗规划、手术与细胞动力学均有条目，
+本期证据表却没有 L4，只有两项 L3。主题覆盖的广度没有转化为结局验证的广度。
+第二，本月最强的工作改善的是从稀疏观察或不规则记录中\emph{恢复状态}。
+这是真实能力，但位于决策问题上游；能重建可信解剖或预测可信轨迹，
+并不等于证明干预会按模型预测改变未来。
+
+第三，数据准入仍是结构性约束，而不是脚注。表~\ref{tab:data} 的代表性资源中，
+四项可直接下载，五项需注册或审批，一项封闭。代码侧同样不对称：161 条目录记录中
+有 110 条仅论文。即使方法描述充分，这些条件仍限制独立团队复现。
+
+最关键的缺失证据不是又一篇论文，而是一个公开基准：模型必须在干预之间做选择、
+推演所选状态，并以并非由该模型生成的真实结局计分。表~\ref{tab:evidence}
+把这层区别具体化：TWICE 能把假设治疗写入 ICU 记录，但相反治疗的行为相近；
+InterGenEHR+ 能生成可信轨迹，却不能做反事实模拟；KineState-SWAM 能预测
+动作条件视频，却没有闭环机器人成功率。三者都没有同时具备临床获益主张所需的三个要素。
+
+\begin{table}[H]
+\centering
+\caption{11 月增量能证明与不能证明什么。最后一列是不需额外证据即可支持的主张。}
+\label{tab:claims}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.24\columnwidth}@{}}
+\toprule
+\thead{问题} & \thead{11 月证据} & \thead{可支持的主张}\\
+\rowrule
+状态恢复 & 睡眠 EEG 被映射为二维潜在状态 & 在已研究队列中可预测潜在生理状态。\\
+轨迹预测 & TWICE 与 ICare-DT 建模 ICU 事件流 & 短期预测可行。\\
+动作条件 & TWICE 写入治疗；KineState 使用运动学 & 仅限模型内模拟，无因果疗效。\\
+外部验证 & 睡眠与老龄模型达到 L3 & 对这些队列，可迁移性较可信。\\
+结局验证 & 无工作达到 L4 & 无临床或机器人有效性主张。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+下期应回答本期仍未解决的五个问题：
+\begin{enumerate}
+  \item 是否出现报告闭环策略成功率或真实机器人迁移的手术世界模型，
+  而不只是视频保真度？
+  \item 临床轨迹模型是否在真正的外院开展治疗条件推演？
+  \item 生理潜状态模型是否从预测推进到前瞻、随机化的干预试验？
+  \item 是否出现可公开、可用规模的纵向记录与治疗动作配对数据，
+  而不依赖半合成响应标签？
+  \item 公开代码、权重或项目的比例是否超过当前的 31.7\%？
+\end{enumerate}
+
+在前四项得到独立结局数据之前，“治疗规划”应读作模型内规划主张，
+而不是临床获益主张。第五项是使能条件：没有共享代码、权重与准入路径，
+2026 年 11 月强化了医疗世界模型中“观察到状态”与“跨队列迁移”的链路，
+没有强化“状态到动作再到结局”的链路。因此，本期增量更适合读作表征与预测的进展，
+而不是临床有效性的证据。领域下一步真正有意义的动作，是建立一个把干预选择、
+推演与独立结局计分绑在一起的基准和数据资源。
+
+\begingroup\renewcommand{\refname}{}
+\section*{参考文献}
+\footnotesize
+\balance
+\begin{thebibliography}{10}
+\bibitem{zhang2026sleep}
+G. Zhang, L. Li, and H. Yu, ``Forecasting human sleep dynamics with a
+latent-state framework,'' bioRxiv, 2026.
+
+\bibitem{wu2026ageing}
+J. Wu \emph{et al.}, ``A world model for longitudinal health-trajectory
+prediction in older adults across multinational cohorts,'' arXiv:2611.28175,
+2026.
+
+\bibitem{lyu2026twice}
+Z. Lyu \emph{et al.}, ``TWICE: Toward a digital twin of ICU patients with a
+generative event model for forecasting trajectories and simulating treatment
+response,'' arXiv:2611.27028, 2026.
+
+\bibitem{yang2026intergenehr}
+Y. Yang \emph{et al.}, ``InterGenEHR+: An interactive framework for natural
+language-conditioned generation of longitudinal patient trajectories,''
+arXiv:2611.33788, 2026.
+
+\bibitem{zhou2026kinestate}
+R. Zhou \emph{et al.}, ``KineState-SWAM: A surgical world action model with
+explicit kinematics and causal interaction dynamics,'' arXiv:2611.28871, 2026.
+
+\bibitem{david2026reliflow}
+J. David \emph{et al.}, ``ReliFlow: Reliability-calibrated residual transport
+for combinatorial single-cell perturbation prediction,'' arXiv:2611.23999,
+2026.
+
+\bibitem{long2026mitoworld}
+T. Long \emph{et al.}, ``MitoWorld: A stochastic world model of the single-cell
+cycle under genetic perturbation,'' arXiv:2611.23953, 2026.
+
+\bibitem{liang2026cellcanon}
+Z. Liang \emph{et al.}, ``CellCanon: An agentic cellular world model for
+prediction, explanation, and observation-driven updating,'' arXiv:2611.05890,
+2026.
+
+\bibitem{fartiyal2026oicycle}
+J. Fartiyal \emph{et al.}, ``OICycle: Observe, infer, and intervene cycle for
+belief-state learning in longitudinal clinical decision making,''
+arXiv:2611.22826, 2026.
+
+\bibitem{li2026icaredt}
+Y. Li \emph{et al.}, ``ICare-DT: A digital twin for continuous forecasting of
+intensive care patients,'' arXiv:2611.09712, 2026.
+
+\bibitem{yang2026lift}
+B. Yang \emph{et al.}, ``LIFT: Latent flow matching for probabilistic cell fate
+dynamics with single cell snapshots,'' arXiv:2611.25917, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

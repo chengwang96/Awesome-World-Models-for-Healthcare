@@ -1,0 +1,534 @@
+\documentclass[journal,a4paper,10pt]{IEEEtran}
+
+% -- Bilingual typography ----------------------------------------------------
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf,
+  ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.94]
+\setmonofont{Latin Modern Mono}[Scale=0.90]
+
+% -- Packages ---------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={Medical World Models at the End of 2026: A Bilingual Evidence Review},
+  pdfauthor={Awesome World Models for Healthcare},
+  pdfsubject={Healthcare world models; monthly evidence review},
+  pdfkeywords={medical world models, clinical trajectories, medical imaging, evidence review}
+}
+\urlstyle{same}
+
+% -- Compact journal style ---------------------------------------------------
+\definecolor{ink}{HTML}{111111}
+\definecolor{muted}{HTML}{575757}
+\definecolor{rule}{HTML}{B8B8B8}
+\definecolor{accent}{HTML}{183A5A}
+\definecolor{lightgray}{HTML}{F1F3F5}
+\color{ink}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.04}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,skip=3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\zh}[1]{{\CJKfamily{zhsong}#1}}
+\newcommand{\zhb}[1]{{\CJKfamily{zhhei}\bfseries #1}}
+\newcommand{\zhk}[1]{{\CJKfamily{zhkai}#1}}
+\newcommand{\enabstractname}{Abstract}
+\newcommand{\cnabstractname}{摘要}
+\newcommand{\tabfont}{\fontsize{7.1}{8.4}\selectfont}
+\newcommand{\leveltext}[1]{\textsf{\bfseries\footnotesize #1}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\title{Medical World Models at the End of 2026:\\[2pt]
+A Bilingual Evidence Review}
+\author{\normalsize Awesome World Models for Healthcare\\
+\small December 2026 monthly research review}
+\markboth{Medical World Model Monthly}{Medical World Model Monthly}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This review examines eight December 2026 additions to a public catalog of
+healthcare world models. Four address anatomical state inference from sparse
+observations; four address patient trajectories or clinical decision state.
+Two reach external validation, six remain retrospective, and none reaches
+closed-loop clinical or robotic validation. The month's genuine advance is
+the tighter coupling of sparse observations to latent medical state. Its
+central gap is paired state--action--outcome evidence at clinically usable
+scale.
+\end{abstract}
+
+\begin{IEEEkeywords}
+medical world models, clinical trajectories, medical imaging, evidence review,
+bilingual research
+\end{IEEEkeywords}
+
+\begin{center}
+\parbox{0.93\columnwidth}{
+\small\zhk{\textbf{摘要}——本文审阅 2026 年 12 月新增的八项医疗世界模型工作。
+其中四项从稀疏观察推断解剖状态，四项建模患者轨迹或临床决策状态。
+两项达到外部验证，六项仍为回顾性证据，没有工作达到临床或机器人闭环验证。
+本月真正的进展，是稀疏观察与潜在医学状态之间的耦合更紧；核心缺口，
+是临床可用规模的“状态--动作--结局”配对证据。}
+}
+\end{center}
+
+% ===========================================================================
+\section{Introduction}
+
+A world model learns an executable model of state evolution, allowing an agent
+to forecast future states, simulate interventions, or plan actions without
+interacting with the real system. In healthcare, the term is often applied to
+models that generate plausible images or clinical narratives without
+demonstrating an operational state transition. This review uses the stricter
+catalog criteria: medical grounding, an explicit medical or biological state,
+a learned executable transition, and an operational rollout. Evidence strength
+is reported separately from model novelty.
+
+{\zh 本文采用目录的严格收录标准：医学情境、明确状态、可学习的状态演化，
+以及可执行推演。证据强度与模型新颖性分开评价，避免把“生成得像”误写成“临床有效”。}
+
+The December increment is small but unusually legible. Eight items are
+considered: five committed additions and three candidates pending at the data
+cutoff. The apparent breadth is narrower than the raw count: seven of nine
+topic assignments concern imaging or longitudinal trajectories, while surgery
+and cellular dynamics added nothing.
+
+{\zh 12 月增量不大，但方向清楚。本期讨论八项工作：五项已提交、三项截至统计日待确认。
+主题归属共九项，其中七项集中在影像或纵向轨迹；手术仿真与细胞动力学没有新增。}
+
+\begin{table}[!tb]
+\centering
+\caption{Catalog and evidence base at the cutoff.}
+\label{tab:base}
+\tabfont
+\begin{tabular}{@{}p{0.56\columnwidth}r@{}}
+\toprule
+Catalog items & 174\\
+Preprint / accepted / workshop / rejected & 139 / 29 / 4 / 2\\
+December committed additions & 5\\
+December pending candidates & 3\\
+Topic assignments / unique papers & 9 / 8\\
+L3 external / L2 retrospective / L4 closed-loop & 2 / 6 / 0\\
+Paper only / public code or weights & 117 / 57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=4.5mm and 3.2mm,
+  box/.style={draw=rule,fill=white,align=center,text width=0.36\columnwidth,
+    inner sep=1.5mm,minimum height=8.5mm,font=\footnotesize},
+  arr/.style={-{Stealth[length=1.5mm]},line width=0.55pt,draw=muted}]
+  \node[box] (obs) {Observation / 观察};
+  \node[box,right=of obs] (state) {Latent state / 状态};
+  \node[box,below=of state] (roll) {Rollout / 推演};
+  \node[box,below=of obs] (action) {Action / 动作};
+  \draw[arr] (obs) -- (state);
+  \draw[arr] (state) -- (roll);
+  \draw[arr,dashed] (action) -- (state);
+  \draw[arr,dashed] (action) -- (roll);
+\end{tikzpicture}
+\caption{December strengthens the observation--state link (solid). The
+action--state and action--outcome links remain weakly evidenced (dashed).}
+\label{fig:pipeline}
+\end{figure}
+
+% ===========================================================================
+\section{The December Increment}
+
+\subsection{Topic composition}
+
+Table~\ref{tab:topic} separates committed additions from pending candidates.
+MedACE is counted twice by topic but once in the paper total. This distinction
+prevents an editorial pipeline status from inflating the catalog's operational
+counts.
+
+\begin{table*}[!tp]
+\centering
+\caption{December topic composition and representative work. Topic assignments
+sum to nine because MedACE spans two topics.}
+\label{tab:topic}
+\tabfont
+\begin{tabular}{@{}p{0.33\textwidth}p{0.10\textwidth}p{0.10\textwidth}p{0.08\textwidth}p{0.28\textwidth}@{}}
+\toprule
+\textbf{Topic / 主题} & \textbf{Committed} & \textbf{Pending} &
+\textbf{Total} & \textbf{Representative work}\\
+\midrule
+Medical imaging and radiology / 医学影像与放射 & 2 & 2 & 4 & VESALIUS, GeXCo, VoxLQ\\
+Longitudinal EHR and trajectories / 纵向 EHR 与轨迹 & 3 & 1 & 4 & MedACE, Poetics, PedsFM\\
+Treatment planning and decision support / 治疗规划与决策 & 1 & 0 & 1 & MedACE\\
+Surgical simulation and embodied care / 手术仿真与具身医疗 & 0 & 0 & 0 & None this month\\
+Computational biology and cell dynamics / 计算生物与细胞动力学 & 0 & 0 & 0 & None this month\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!tp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth,height=4.1cm,
+  xbar stacked, xmin=0,xmax=4.5,bar width=5.5mm,
+  symbolic y coords={Cell dynamics, Surgery, Treatment, EHR, Imaging},
+  ytick=data,
+  yticklabels={Cell dynamics / 细胞动力学,
+    Surgery / 手术仿真,
+    Treatment / 治疗规划,
+    EHR / 纵向轨迹,
+    Imaging / 医学影像},
+  xlabel={Topic assignments / 主题归属},
+  xmajorgrids,grid style={rule!40},
+  axis line style={draw=none},tick style={draw=rule},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize,color=muted},
+  legend style={at={(0.5,1.19)},anchor=north,legend columns=2,
+    draw=none,font=\footnotesize,fill=none},
+  nodes near coords,
+  nodes near coords style={font=\sffamily\bfseries\scriptsize,color=white},
+  enlarge y limits=0.10]
+  \addplot[fill=accent,draw=none] coordinates
+    {(2,Imaging) (3,EHR) (1,Treatment) (0,Surgery) (0,Cell dynamics)};
+  \addplot[fill=rule,draw=none] coordinates
+    {(2,Imaging) (1,EHR) (0,Treatment) (0,Surgery) (0,Cell dynamics)};
+  \legend{Committed / 已提交, Pending / 待确认}
+\end{axis}
+\end{tikzpicture}
+\caption{December's apparent imaging/EHR balance is partly an editorial
+artifact: two imaging items and one EHR item remained pending.}
+\label{fig:topics}
+\end{figure*}
+
+\subsection{What the eight items actually contribute}
+
+VESALIUS, GeXCo, the physics-grounded brain-tissue model, and VoxLQ all improve
+recovery or forecasting of anatomical state from incomplete observations.
+VESALIUS targets general anatomy from sparse views, GeXCo reconstructs CT from
+two radiographs, the brain-tissue model inverts microstructure from MRI, and
+VoxLQ interpolates longitudinal brain MRIs with real follow-up intervals.
+
+{\zh VESALIUS、GeXCo、脑组织物理世界模型与 VoxLQ 都在改善“从稀疏观察恢复或预测解剖状态”。
+它们分别覆盖通用解剖、双平面 X 光到 CT、MRI 微观结构反演与纵向脑 MRI 插值。}
+
+The other cluster models patient state. MedACE constructs a time-aware clinical
+environment, Poetics unifies patient forecasting and evidence updating,
+PedsFM learns paediatric physiological trajectories, and ETHOS-flex represents
+irregular mixed-type clinical events without discretizing time and values.
+
+{\zh 另一簇聚焦患者状态：MedACE 构建时间感知临床环境，Poetics 统一预测与证据更新，
+PedsFM 学习儿科生理轨迹，ETHOS-flex 直接建模不规则混合类型事件。}
+
+\begin{table*}[!tp]
+\centering
+\caption{Provisional evidence placement. Levels describe evaluation strength,
+not paper quality.}
+\label{tab:evidence}
+\tabfont
+\begin{tabular}{@{}p{0.11\textwidth}p{0.045\textwidth}p{0.34\textwidth}p{0.40\textwidth}@{}}
+\toprule
+\textbf{Paper} & \textbf{Level} & \textbf{Strongest evidence} & \textbf{Principal limitation}\\
+\midrule
+MedACE~\cite{fan2026medace} & L2 &
+MIMIC-IV forecasting with closed-loop clinician-agent interaction &
+Single data source; RL training showed failures and elevated mortality risk\\
+Poetics~\cite{li2026poetics} & L3 &
+UK Biobank training; external validation in 512 MIMIC-IV patients &
+Treatment-conditioned transitions remain future work\\
+PedsFM~\cite{chanci2026pedsfm} & L2 &
+Three U.S. PICUs; 12-hour patient rollout &
+No independent external hospital; data are not public\\
+VESALIUS~\cite{wen2026vesalius} & L3 &
+13 unseen external datasets and in-vivo cohorts &
+Acquisition experiments retrospective; progression rollout not evaluated\\
+GeXCo~\cite{molino2026gexco} & L2 &
+CT-RATE and two external CT-derived benchmarks &
+Neither training nor evaluation uses real acquired chest radiographs\\
+Brain WM~\cite{sisman2026brain} & L2 &
+Three in-vivo cohorts; ex-vivo histology &
+No temporal dynamics; individual twins validated only in simulation\\
+ETHOS-flex~\cite{tirler2026ethosflex} & L2 &
+Autoregressive trajectories on MIMIC-IV &
+Single hospital, acute stay; no treatment actions\\
+VoxLQ~\cite{zheng2026voxlq} & L2 &
+Subject-disjoint ADNI testing &
+Interval interpolation only; no extrapolation\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===========================================================================
+\section{Evidence, Not Eloquence}
+
+The four-level scale below evaluates evidence, not ambition. It is deliberately
+conservative: “external” requires an independent cohort, not merely a held-out
+split from the same institution.
+
+\begin{table}[!tb]
+\centering
+\caption{Evidence maturity used in this review.}
+\label{tab:levels}
+\tabfont
+\begin{tabular}{@{}C{8mm}p{0.48\columnwidth}p{0.31\columnwidth}@{}}
+\toprule
+\textbf{Level} & \textbf{Operational definition} & \textbf{What it licenses}\\
+\midrule
+L1 & Single-step prediction or generation; no executable rollout & Output claim, not dynamics\\
+L2 & Retrospective multi-step rollout on real data; no external validation & Internal feasibility\\
+L3 & Independent external cohort, cross-institution, or prospective evidence & Transportability\\
+L4 & Real clinical or robotic closed loop with outcome evaluation & Operational efficacy\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.85\columnwidth,height=3.8cm,
+  xbar, xmin=0,xmax=7,bar width=5.5mm,
+  symbolic y coords={L4,L3,L2,L1},
+  ytick=data,
+  yticklabels={L4 closed-loop,L3 external,L2 retrospective,L1 single-step},
+  xlabel={December additions},
+  xmajorgrids,grid style={rule!35},
+  axis line style={draw=none},tick style={draw=rule},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize,color=muted},
+  nodes near coords,
+  nodes near coords style={font=\sffamily\bfseries\footnotesize,color=ink},
+  enlarge y limits=0.14]
+  \addplot[fill=accent,draw=none] coordinates {(0,L4) (2,L3) (6,L2) (0,L1)};
+\end{axis}
+\end{tikzpicture}
+\caption{Evidence distribution of the eight December additions. Two reach
+external validation, six remain retrospective, and none reaches closed-loop
+outcome evidence.}
+\label{fig:evidence}
+\end{figure}
+
+Poetics and VESALIUS reach L3 through independent external validation. The
+other six additions are retrospective or single-source. No addition reaches
+L4. This distribution matters more than the headline count of eight: a model
+that forecasts a plausible trajectory has not, by itself, demonstrated
+transportability or clinical utility.
+
+{\zh Poetics 与 VESALIUS 通过独立外部队列达到 L3；其余六项仍为回顾性或单一数据源，
+本期没有 L4。这个分布比“新增八篇”更重要：能预测一条看似合理的轨迹，
+并不等于证明可迁移性或临床获益。}
+
+% ===========================================================================
+\section{Data Access and Compute}
+
+\subsection{Access is part of the scientific claim}
+
+Four representative resources are directly downloadable; five require
+registration or ethics approval; one is effectively closed (Table~\ref{tab:data}).
+A paper trained on a closed three-hospital cohort cannot be reproduced by an
+independent academic group, regardless of its architecture.
+
+{\zh 代表性资源中，四项可直接下载，五项需注册或伦理审批，一项实质封闭。
+基于封闭三院队列训练的论文，无论架构如何，独立学术团队都无法复现。}
+
+\begin{table*}[!tp]
+\centering
+\caption{Representative data resources and access tiers. Tier A: direct
+download; B: registration or approval; C: restricted.}
+\label{tab:data}
+\tabfont
+\begin{tabular}{@{}p{0.16\textwidth}p{0.04\textwidth}p{0.45\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Resource} & \textbf{Tier} & \textbf{Scale and modality} & \textbf{Access route}\\
+\midrule
+Open-H-Embodiment & A & 750--780 h; ~120k video--kinematics trajectories; 4.5 TB &
+CC-BY-4.0, direct\\
+CT-RATE & A & 25,692 scans / 21,304 patients; 50,188 volumes; chest CT + reports &
+Public terms, direct\\
+ACDC & A & 150 cine MRI cases (100/50 train--test); cardiac segmentation &
+CC BY-NC-SA 4.0, direct\\
+REAL-Colon & A & 60 colonoscopies; 2.7M frames; 350k polyp boxes & CC BY 4.0, direct\\
+EchoNet-Dynamic & B & 10,030 apical four-chamber echo videos; EF labels &
+Registration, non-commercial\\
+BraTS 2024 & B & 2,728 multi-parametric brain MRI cases & Registration/application\\
+Cholec80 / CholecT50 & B & 80 / 50 laparoscopic cholecystectomy videos &
+Application, research\\
+UK Biobank Imaging & B & ~100k--105k participants; multi-organ MRI, DXA, EHR &
+Paid application and approval\\
+MIMIC-IV & B & 364k patients; 546k admissions; 94k ICU stays & PhysioNet credentialing\\
+PedsFM PICU cohort & C & Three U.S. PICUs; longitudinal paediatric trajectories &
+Not publicly available\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Compute is a threshold, not a leaderboard}
+
+Most narrow, short-horizon medical world models can be started with one to eight
+40--80 GB GPUs. The exceptions are video diffusion, 3D foundation models, and
+general anatomical models trained across institutions. For a first project,
+public weights plus adaptation remains the rational default.
+
+\begin{table}[!tb]
+\centering
+\caption{Order-of-magnitude compute envelopes. These are planning estimates,
+not benchmark measurements.}
+\label{tab:compute}
+\tabfont
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}p{0.18\columnwidth}>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Target} & \textbf{Minimum} & \textbf{Recommended} & \textbf{Time}\\
+\midrule
+EHR trajectory & 1$\times$24 GB & 1--2$\times$40--80 GB & Hours--2 days\\
+2D/3D imaging & 1$\times$24--40 GB & 1--4$\times$80 GB & 3--10 days\\
+Cardiac video & 1$\times$80 GB & 4$\times$A100 & ~14 h\\
+3D CT foundation & 1$\times$80 GB & 4$\times$A100 80 GB & Days--2 wks\\
+Surgical diffusion & 32 GB infer. & 8--64$\times$80 GB & 100s--10k GPU-h\\
+Cellular model & 2--4$\times$A800 & 8--16$\times$A800 & Days--2 weeks\\
+General anatomy & Single H200 & Multi-site pretrain & Not single-lab\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\columnwidth,height=4.5cm,
+  xmin=0.6,xmax=6.4,ymin=0.7,ymax=7.2,
+  xtick={1,2,3,4,5,6},
+  xticklabels={EHR,Imaging,Cardiac,CT,Surgery,Cell},
+  ytick={1,2,3,4,5,6,7},
+  yticklabels={24 GB,40 GB,2$\times$A800,4$\times$A100,8$\times$A800,32$\times$A100,64$\times$A100},
+  xlabel={Model family},ylabel={Starting scale},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  x tick label style={rotate=28,anchor=east},
+  axis line style={rule},tick style={draw=rule},
+  ymajorgrids,grid style={rule!35}]
+  \addplot[only marks,mark=*,mark size=2.8pt,color=ink]
+    coordinates {(1,1) (2,2) (3,4) (4,4) (5,7) (6,3)};
+  \addplot[only marks,mark=square*,mark size=2.7pt,color=accent]
+    coordinates {(1,2) (2,4) (3,5) (4,5) (5,7) (6,5)};
+  \legend{Minimum,Recommended}
+\end{axis}
+\end{tikzpicture}
+\caption{Planning bins for minimum and recommended starting scale. Points are
+ordinal estimates, not measured hardware requirements.}
+\label{fig:compute}
+\end{figure}
+
+% ===========================================================================
+\section{What to Watch Next}
+
+\begin{enumerate}
+  \item Did any surgical world model report closed-loop policy success or real
+  robot transfer, rather than only video fidelity?
+  \item Did a clinical trajectory model run treatment-conditioned rollout in a
+  genuinely external hospital?
+  \item Did an anatomical world model move from cross-view reconstruction to
+  longitudinal progression and intervention response?
+  \item Did a public dataset pair imaging, longitudinal time, and treatment
+  actions at usable scale?
+  \item Did the share of papers with public code or weights rise above the
+  current 33\%?
+\end{enumerate}
+
+{\zh 下月观察：是否出现闭环节局证据、外院治疗条件推演、纵向疾病进展评估、
+可用的影像--时间--动作公开数据，以及更高的代码与权重开放率。}
+
+This review's most important absence is not a missing paper. It is the continued
+absence of a public benchmark in which a learned model must choose among
+interventions, roll out the chosen state, and be scored on an outcome the model
+did not generate. Until that benchmark exists, “treatment planning” should be
+read as an in-model planning claim, not a clinical benefit claim.
+
+% ===========================================================================
+\section{Limitations and Counting Rules}
+
+The catalog contains 174 main-list papers at the cutoff. Publication status is
+139 preprints, 29 accepted papers, four workshop papers, and two rejected or
+withdrawn papers. December adds five committed papers and three pending
+candidates. MedACE belongs to both longitudinal EHR and treatment planning,
+so eight unique papers account for nine topic assignments. L1--L4 are
+editorial judgments about evaluation strength and do not rank novelty or
+engineering quality. “Paper only” means no public code or weights were
+identified at the cutoff; it is not proof that none exist.
+
+{\zh 目录在统计日含 174 篇主列表论文；其中预印本 139 篇、正式中稿 29 篇、
+workshop 4 篇、被拒或撤稿 2 篇。12 月新增为 5 篇已提交加 3 篇待确认。
+MedACE 跨两个主题，故 8 篇论文对应 9 个主题归属。L1--L4 是编辑对验证强度的判断，
+不评价新颖性或工程质量；“仅论文”指未识别到公开代码或权重，不证明其不存在。}
+
+\begin{thebibliography}{9}
+\bibitem{fan2026medace}
+Z. Fan \emph{et al.}, ``MedACE: A time-aware asynchronous clinical environment
+for long-horizon medical treatment decision-making,'' in \emph{Findings of
+EMNLP}, 2026, pp. 49730--49743.
+
+\bibitem{li2026poetics}
+Y. Li \emph{et al.}, ``Poetics: A unified training framework for generative
+patient models,'' arXiv:2612.01795, 2026.
+
+\bibitem{chanci2026pedsfm}
+D. Chanci \emph{et al.}, ``PedsFM: Learning pediatric trajectories at native
+physiological resolution with a hybrid discrete-continuous architecture,''
+arXiv:2611.40221, 2026.
+
+\bibitem{wen2026vesalius}
+Z. Wen \emph{et al.}, ``VESALIUS: A generalist world model of human anatomy
+from sparse medical observations,'' arXiv:2612.04833, 2026.
+
+\bibitem{molino2026gexco}
+D. Molino \emph{et al.}, ``GeXCo: Geometry-aware world model conditioning for
+biplanar X-ray-to-CT reconstruction,'' arXiv:2612.05724, 2026.
+
+\bibitem{sisman2026brain}
+M. Sisman \emph{et al.}, ``A physics-grounded world model of brain tissue:
+Rendering, inverting and intervening on microstructure in MRI,''
+arXiv:2612.02861, 2026.
+
+\bibitem{tirler2026ethosflex}
+P. Tirler, P. Elbers, and P. Rockenschaub, ``ETHOS-flex: Autoregressive
+generation of irregular, mixed-type clinical event sequences,''
+arXiv:2612.05255, 2026.
+
+\bibitem{zheng2026voxlq}
+X. Zheng \emph{et al.}, ``VoxLQ: Longitudinal brain MRI interpolation with
+actual follow-up intervals and native 3D quadratic deformation,''
+arXiv:2612.02957, 2026.
+\end{thebibliography}
+
+\end{document}

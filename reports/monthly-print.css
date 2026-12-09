@@ -1,0 +1,124 @@
+@page {
+  size: A4 portrait;
+  margin: 16mm 15mm 18mm 15mm;
+}
+
+html {
+  font-size: 11pt;
+}
+
+body {
+  margin: 0;
+  color: #1d252c;
+  font-family: "DengXian", "Microsoft YaHei", "SimSun", sans-serif;
+  line-height: 1.62;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1 {
+  margin: 0 0 4mm;
+  padding: 0 0 4mm;
+  border-bottom: 1.5pt solid #1d252c;
+  font-size: 23pt;
+  line-height: 1.22;
+  letter-spacing: -0.2pt;
+}
+
+h2 {
+  margin: 9mm 0 3mm;
+  padding-top: 2.5mm;
+  border-top: 0.6pt solid #c9d0d6;
+  font-size: 15.5pt;
+  line-height: 1.32;
+  page-break-after: avoid;
+}
+
+h3 {
+  margin: 6mm 0 2mm;
+  font-size: 12.5pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 2.4mm 0;
+  orphans: 3;
+  widows: 3;
+}
+
+blockquote {
+  margin: 4mm 0 6mm;
+  padding: 3.2mm 4mm;
+  border-left: 3pt solid #3c6e8f;
+  background: #eef4f7;
+  color: #33434f;
+  font-size: 10.2pt;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  margin: 3mm 0 6mm;
+  border-collapse: collapse;
+  font-size: 8.7pt;
+  line-height: 1.42;
+  table-layout: fixed;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  padding: 1.7mm 1.5mm;
+  border: 0.5pt solid #b9c3ca;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background: #dfe8ee;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f6f8fa;
+}
+
+td:first-child {
+  font-weight: 600;
+}
+
+strong {
+  font-weight: 700;
+}
+
+ol,
+ul {
+  margin: 2.5mm 0;
+  padding-left: 6mm;
+}
+
+li {
+  margin: 1.4mm 0;
+}
+
+code {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 9pt;
+}
+
+a {
+  color: #245f84;
+  text-decoration: none;
+}
