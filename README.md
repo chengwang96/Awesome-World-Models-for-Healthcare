@@ -133,6 +133,22 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### 2026
 
+- (*NeurIPS'26*) **Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do**
+  [[📝 Paper](https://arxiv.org/abs/2612.04199)] [[🌐 Project](https://github.com/rajesh-lab/competing-event-models)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Event sequence + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Models each event type with its own latent-time distribution, so the earliest sampled event advances an irregular clinical trajectory and a policy can intervene on both what is done and when. On a cancer tumor-volume simulator it recovers sequential-treatment effects under a shifted policy with NRMSE 0.184 versus 0.327 for ERM, and on 246,773 MIMIC-IV trajectories it leads three of four risk tasks; real-data evaluation is predictive rather than causal, and effect recovery is demonstrated only in simulation under stated identifiability assumptions.</p>
+  </details>
+
+- (*arXiv'26*) **Simulating the Patient, Not Just the Population: Aligning Autoregressive Patient Simulators for Clinical Faithfulness**
+  [[📝 Paper](https://arxiv.org/abs/2612.09457)] [[💻 Code](https://github.com/jameszhou-gl/CLiPS)]
+  **Metadata:** `State: Patient` · `Dynamics: Event sequence` · `Capability: Simulate` · `Assets: Code`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>An autoregressive patient simulator generates longitudinal diagnosis, procedure, medication, laboratory, and mortality sequences from a clinical-text prefix, with knowledge-guided fine-tuning and demographic-constrained decoding to keep each generated trajectory patient-coherent. On 322,103 MIMIC-IV admissions it improves context grounding, diagnosis–treatment coherence, and demographic validity while preserving distributional realism and privacy risk; evaluation is single-source, faithfulness is judged against bounded rules and blinded review, and generated trajectories are not validated treatment counterfactuals.</p>
+  </details>
+
 - (*arXiv'26*) **HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling**
   [[📝 Paper](https://arxiv.org/abs/2612.09456)] [[💻 Code](https://github.com/jameszhou-gl/HiSAR)]
   **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code`
@@ -1770,6 +1786,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2512.00306)]
 
 ### Longitudinal EHR and Clinical Trajectories
+
+- (*NeurIPS'26*) **Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do**
+  [[📝 Paper](https://arxiv.org/abs/2612.04199)] [[🌐 Project](https://github.com/rajesh-lab/competing-event-models)]
+
+- (*arXiv'26*) **Simulating the Patient, Not Just the Population: Aligning Autoregressive Patient Simulators for Clinical Faithfulness**
+  [[📝 Paper](https://arxiv.org/abs/2612.09457)] [[💻 Code](https://github.com/jameszhou-gl/CLiPS)]
 
 - (*arXiv'26*) **HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling**
   [[📝 Paper](https://arxiv.org/abs/2612.09456)] [[💻 Code](https://github.com/jameszhou-gl/HiSAR)]
