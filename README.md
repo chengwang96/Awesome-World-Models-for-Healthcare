@@ -197,6 +197,22 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   <p>A self-supervised JEPA world model learns to predict the same patient's thoracic representation under a different radiographic viewing angle, and its geometry-aware features condition a rectified-flow denoiser that reconstructs a 3D CT volume from two orthogonal chest views. On CT-RATE it improves Fréchet Radiomic Distance by 16%, anatomical Dice by 12.5%, and mAP by 8% while remaining within 0.5 dB volumetric PSNR of the best competitor, with consistent gains on the LIDC-IDRI and RadChestCT CT-derived benchmarks; training and evaluation use synthetic DRRs or CT-derived projections rather than acquired radiographs, focal lesions are often below projection contrast, and reconstructed pathology is not clinically validated.</p>
   </details>
 
+- (*Medical Image Analysis'26*) **QCC-WM: Linking Macro-State Dynamics and Visual Generation via Quotient Causal Construction**
+  [[📝 Paper](https://arxiv.org/abs/2611.12353)] [[📝 DOI](https://doi.org/10.1016/j.media.2026.104391)]
+  **Metadata:** `State: Medical image` · `Dynamics: Temporal + Spatial/view + Action-conditioned` · `Capability: Forecast` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>An action-guided quotient mapping aggregates local ultrasound features into macro-nodes with spatial support, then recursively predicts node content and motion under 6-DoF probe translation and rotation, using the predicted motion to transport historical appearance into generated future frames. On US-VLA it reduces four-step ROI-MSE to 0.01861 and lowers LPIPS by 48.59%, 41.68%, and 30.23% at four, eight, and sixteen steps, with additional Freehand-US runs; evaluation is video-forecast fidelity rather than downstream probe control, and no code is linked.</p>
+  </details>
+
+- (*arXiv'26*) **CoRe-WM: Conditioned Response-State World Modeling for Longitudinal Treatment-Response Prediction in Breast DCE-MRI**
+  [[📝 Paper](https://arxiv.org/abs/2610.25333)]
+  **Metadata:** `State: Medical image` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A conditioned latent transition model advances the next DCE-MRI state from the observed visit sequence, with the assigned regimen and clinical profile entering through additive shift and feature-wise modulation, and a factorized response pathway tracking lesion morphology. On 808 I-SPY2 patients it reaches pCR AUROC 0.7337, 0.7545, and 0.7620 at T0, T0–T1, and T0–T2, and transfers to 156 I-SPY1 patients; the frozen readout predicts response rather than comparing regimens, external validation is one cohort, and code is promised only after publication.</p>
+  </details>
+
 - (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
   [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
   **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
@@ -1560,6 +1576,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 > A complementary topic-wise view.
 
 ### Medical Imaging and Radiology
+
+- (*Medical Image Analysis'26*) **QCC-WM: Linking Macro-State Dynamics and Visual Generation via Quotient Causal Construction**
+  [[📝 Paper](https://arxiv.org/abs/2611.12353)] [[📝 DOI](https://doi.org/10.1016/j.media.2026.104391)]
+
+- (*arXiv'26*) **CoRe-WM: Conditioned Response-State World Modeling for Longitudinal Treatment-Response Prediction in Breast DCE-MRI**
+  [[📝 Paper](https://arxiv.org/abs/2610.25333)]
 
 - (*arXiv'26*) **A Physics-Grounded World Model of Brain Tissue: Rendering, Inverting and Intervening on Microstructure in MRI**
   [[📝 Paper](https://arxiv.org/abs/2612.02861)]
