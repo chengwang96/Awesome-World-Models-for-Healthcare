@@ -133,6 +133,22 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### 2026
 
+- (*arXiv'26*) **LQ-Molecule: Modeling all-atom biomolecular dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2612.11317)] [[💻 Code](https://github.com/LingQiong-AI-Lab/LQ-Molecule)] [[🌐 Weights](https://huggingface.co/LingQiongAILab/LQ-Molecule)]
+  **Metadata:** `State: Molecule` · `Dynamics: Temporal` · `Capability: Forecast + Simulate` · `Assets: Code + Weights`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A non-Markovian all-atom generative model couples a dual-track spatiotemporal diffusion trunk to continuous physical-time clocks and a multiscale memory, so it can roll a structure forward across hundreds of nanoseconds and also generate transition pathways, reconstruct sparse trajectories, and retrodict earlier states. Across five matched benchmarks of 262 systems it matches or edges specialist monomer baselines on conformational distributions, temporal correlations, and local geometry, with over 100-fold acceleration versus explicit-solvent enhanced sampling; monomer gains are modest with confidence intervals spanning zero, the held-out transition test has only six complexes and does not separate temporal ordering from a shuffled control, and released weights carry an academic non-commercial license.</p>
+  </details>
+
+- (*arXiv'26*) **ProtWorld: An Action-Conditioned World Model of Protein Molecular Dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2612.18259)]
+  **Metadata:** `State: Molecule` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A label-free action lens maps protein conformations to discrete metastable codes, hindsight frame labels train an action policy, and an action- and lag-conditioned flow-matching generator predicts the structure at a specified physical time. Selecting a target code steers tetrapeptides to rare states in 47.3% of single calls versus 31.2% for tuned guidance, and policy-driven rollouts reproduce 500 ns mdCATH trajectories within five calls, beating MarS-FM on secondary structure and state populations; experiments stay at 350–450 K, reach only 4% distance-calibrated success on some domains, do not test microsecond folding or binding, and no code is linked.</p>
+  </details>
+
 - (*NeurIPS'26*) **Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do**
   [[📝 Paper](https://arxiv.org/abs/2612.04199)] [[🌐 Project](https://github.com/rajesh-lab/competing-event-models)]
   **Metadata:** `State: Patient` · `Dynamics: Temporal + Event sequence + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Project`
@@ -838,8 +854,8 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   </details>
 
 - (*Front Med'26*) **Beyond Static Risk Scores: Dynamic World Models Simulating Patient-Specific Trajectories to Inform Preoperative Risk Mitigation Strategies**
-  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)] [[💻 Code](https://github.com/ustive/Beyond-Static-Risk-Scores-Dynamic-World-Models)]
-  **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Simulate + Plan` · `Assets: Code`
+  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Action-conditioned` · `Capability: Simulate + Plan` · `Assets: Paper only`
   <details>
   <summary>Why it qualifies</summary>
   <p>DPWM learns action-conditioned latent patient dynamics and samples prior-driven multi-step trajectories to rank short-window preoperative strategies; evaluation on MIMIC-IV, eICU-CRD and VitalDB is retrospective and does not establish causal intervention benefit.</p>
@@ -1708,6 +1724,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Computational Biology and Cellular Dynamics
 
+- (*arXiv'26*) **LQ-Molecule: Modeling all-atom biomolecular dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2612.11317)] [[💻 Code](https://github.com/LingQiong-AI-Lab/LQ-Molecule)] [[🌐 Weights](https://huggingface.co/LingQiongAILab/LQ-Molecule)]
+
+- (*arXiv'26*) **ProtWorld: An Action-Conditioned World Model of Protein Molecular Dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2612.18259)]
+
 - (*arXiv'26*) **ReliFlow: Reliability-Calibrated Residual Transport for Combinatorial Single-Cell Perturbation Prediction**
   [[📝 Paper](https://arxiv.org/abs/2611.23999)]
 
@@ -1903,7 +1925,7 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://www.medrxiv.org/content/10.64898/2026.09.19.26363460v1)]
 
 - (*Front Med'26*) **Beyond Static Risk Scores: Dynamic World Models Simulating Patient-Specific Trajectories to Inform Preoperative Risk Mitigation Strategies**
-  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)] [[💻 Code](https://github.com/ustive/Beyond-Static-Risk-Scores-Dynamic-World-Models)]
+  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)]
 
 - (*arXiv'26*) **FlatASCEND: Autoregressive Clinical Sequence Generation with Continuous Time Prediction and Association-Based Pharmacological Testing**
   [[📝 Paper](https://arxiv.org/abs/2605.04071)]
@@ -1995,7 +2017,7 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2609.39010)]
 
 - (*Front Med'26*) **Beyond Static Risk Scores: Dynamic World Models Simulating Patient-Specific Trajectories to Inform Preoperative Risk Mitigation Strategies**
-  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)] [[💻 Code](https://github.com/ustive/Beyond-Static-Risk-Scores-Dynamic-World-Models)]
+  [[📝 Paper](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1913206/full)]
 
 - (*ECCV'26*) **CLARITY: Medical World Model for Guiding Treatment Decisions by Modeling Context-Aware Disease Trajectories in Latent Space**
   [[📝 Paper](https://arxiv.org/abs/2512.08029)] [[💻 Code](https://github.com/DingTianxingjian/CLARITY)] [[🌐 Project](https://dingtianxingjian.github.io/clarity-project-page/)]
