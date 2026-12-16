@@ -133,6 +133,22 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### 2026
 
+- (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
+  [[📝 Paper](https://arxiv.org/abs/2612.22219)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal` · `Capability: Simulate + Counterfactual` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns monthly patient-state transitions over laboratory values, progression, and death, rolls out virtual control trajectories, and corrects their risk level with a small real control arm. Across 72 Project Data Sphere oncology trials (43,793 patients), fully virtual controls achieve a median PFS hazard-ratio bias of 0.098 versus 0.327 for gradient boosting, and adding 10% real controls narrows 95% intervals by 26% with 100% coverage; there is no untouched test set, randomized trials with real hazard ratios are few, and the authors note the numbers are somewhat optimistic.</p>
+  </details>
+
+- (*arXiv'26*) **Simulating Patient Trajectories at Health-System Scale with a Generative EHR Foundation Model**
+  [[📝 Paper](https://arxiv.org/abs/2612.19656)] [[💻 Code](https://github.com/ipolharvard/ethos-ares)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Event sequence` · `Capability: Forecast + Simulate` · `Assets: Code`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A generative EHR foundation model learns to continue time-ordered care after a patient history, and risks are read as the share of resolved simulated trajectories containing each outcome. Pretrained on more than six million Mass General Brigham patients and evaluated without task-specific fine-tuning, it matches or beats 43 task-specific MEDS-TAB models on 40 returning-patient tasks and all 43 tasks in held-out and community-hospital cohorts, with 1-year office-visit AUC 0.786 versus 0.687; long-horizon absolute risks are overestimated, weights cannot be released, and paired comparison with Epic scores is precluded by differing cohorts.</p>
+  </details>
+
 - (*arXiv'26*) **LQ-Molecule: Modeling all-atom biomolecular dynamics**
   [[📝 Paper](https://arxiv.org/abs/2612.11317)] [[💻 Code](https://github.com/LingQiong-AI-Lab/LQ-Molecule)] [[🌐 Weights](https://huggingface.co/LingQiongAILab/LQ-Molecule)]
   **Metadata:** `State: Molecule` · `Dynamics: Temporal` · `Capability: Forecast + Simulate` · `Assets: Code + Weights`
@@ -1831,6 +1847,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Longitudinal EHR and Clinical Trajectories
 
+- (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
+  [[📝 Paper](https://arxiv.org/abs/2612.22219)]
+
+- (*arXiv'26*) **Simulating Patient Trajectories at Health-System Scale with a Generative EHR Foundation Model**
+  [[📝 Paper](https://arxiv.org/abs/2612.19656)] [[💻 Code](https://github.com/ipolharvard/ethos-ares)]
+
 - (*NeurIPS'26*) **Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do**
   [[📝 Paper](https://arxiv.org/abs/2612.04199)] [[🌐 Project](https://github.com/rajesh-lab/competing-event-models)]
 
@@ -1979,6 +2001,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2508.12104)]
 
 ### Treatment Planning and Clinical Decision Support
+
+- (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
+  [[📝 Paper](https://arxiv.org/abs/2612.22219)]
 
 - (*Findings of EMNLP'26*) **MedACE: A Time-Aware Asynchronous Clinical Environment for Long-Horizon Medical Treatment Decision-Making**
   [[📝 Paper](https://aclanthology.org/2026.findings-emnlp.2316/)] [[📝 DOI](https://doi.org/10.18653/2026.findings-emnlp.2316)]
