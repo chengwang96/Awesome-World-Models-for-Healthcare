@@ -59,6 +59,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ## 📚 Survey Papers
 
+- (*arXiv'26 Perspective*) **Towards a medical world model: architecture, roadmap and endgame**
+  [[📝 Paper](https://arxiv.org/abs/2612.26808)]
+
 - (*arXiv'26 Perspective*) **Digital Twins for Clinical Development: A Five-Level Framework from Prognostic Adjustment to In-Silico Trials**
   [[📝 Paper](https://arxiv.org/abs/2611.10888)]
 
@@ -132,6 +135,14 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 > Entries are sorted by year in descending order. See [Scope](#-scope) for inclusion criteria.
 
 ### 2026
+
+- (*arXiv'26*) **SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.27897)]
+  **Metadata:** `State: Physiology` · `Dynamics: Temporal + Action-conditioned` · `Capability: Simulate + Plan` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Fits a neural world model to one-control-step transitions of a mechanistic physiological simulator, then trains a dosing policy by backpropagating the treatment objective through 32-step learned-model rollouts. On a potassium-homeostasis model and the UVA/Padova type 1 diabetes simulator it matches direct training through the simulator with up to 8.9-fold fewer simulations, keeps glucose in range 83.5% of the time versus 77.5% for a tuned PID controller, and reproduces published experiments within 0.04 mmol/L; rollouts diverge for some held-out virtual adults, reliability depends on training coverage of states and interventions, and the authors state the results do not establish clinical performance.</p>
+  </details>
 
 - (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
   [[📝 Paper](https://arxiv.org/abs/2612.22219)]
@@ -2002,6 +2013,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Treatment Planning and Clinical Decision Support
 
+- (*arXiv'26*) **SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.27897)]
+
 - (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
   [[📝 Paper](https://arxiv.org/abs/2612.22219)]
 
@@ -2266,6 +2280,7 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 | **SurgWMBench** | Surgical instrument motion | Short-horizon trajectory prediction, recursive rollout stability, and perturbation robustness on SAR-RARP50 suturing clips; distinguishes image-conditioned from fully predictive rollout settings. | [[📝 Paper specification](https://arxiv.org/abs/2608.08070)] `Paper only` |
 | **Open-H Multi-Embodiment Surgical Benchmark** | Surgical robotics | Action-conditioned future-video fidelity across nine robot embodiments using frame decay, tool consistency, and tool displacement metrics. | [[📦 Data](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Open-H-Embodiment)] [[💻 Evaluation](https://github.com/NVIDIA-Medtech/Cosmos-H-Surgical-Simulator)] |
 | **UniSWM-Bench** | Surgical workflow and video | Five understanding tasks, two long-horizon prediction tasks, and three action- or movement-conditioned generation tasks. | [[📝 Paper specification](https://openreview.net/forum?id=Kk9t5empEf)] `Paper only` |
+| **SAFE** | Surgical video world models | Tests whether action-conditioned surgical video models follow edited robot commands from a fixed first frame, combining same-frame command interventions, tool and tissue tracking, and blinded clinical review across five Open-H datasets. | [[📝 Paper](https://arxiv.org/abs/2612.25474)] `Paper only` |
 | **SurgVeo and Surgical Plausibility Pyramid** | Surgical video | Expert assessment of generated rollouts at 1, 3, and 8 seconds across visual, instrument-operation, environment-feedback, and surgical-intent plausibility. | [[📝 Paper and protocol](https://arxiv.org/abs/2511.01775)] `Paper only` |
 
 ### Simulators
