@@ -59,6 +59,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ## 📚 Survey Papers
 
+- (*arXiv'26 Perspective*) **Physiological world models need an explicit model of observation**
+  [[📝 Paper](https://arxiv.org/abs/2612.31082)]
+
 - (*arXiv'26 Perspective*) **Towards a medical world model: architecture, roadmap and endgame**
   [[📝 Paper](https://arxiv.org/abs/2612.26808)]
 
@@ -135,6 +138,22 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 > Entries are sorted by year in descending order. See [Scope](#-scope) for inclusion criteria.
 
 ### 2026
+
+- (*medRxiv'26*) **HealthFound: a health world model for quantitative reasoning on longitudinal health profiles**
+  [[📝 Paper](https://www.medrxiv.org/content/10.64898/2026.10.03.26364142v3.full)]
+  **Metadata:** `State: Patient` · `Dynamics: Event sequence` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A Qwen3-32B medical language model is trained on 12.4 million constructed examples, including roughly 14-year longitudinal records from 501,936 UK Biobank participants, to score 1,074 incident endpoints and to generate future disease-event trajectories with estimated occurrence times. On 10,000 held-out participants with 77,564 post-cutoff events over up to 17 years, event recovery recall is 26.1% versus 13.3% for Delphi-2M, and zero-shot transfer to MIMIC-IV and NHANES improves over 417 endpoints; generated trajectories are evaluated by event recall rather than calibrated timing, the model is text-only, and the code repository is only promised.</p>
+  </details>
+
+- (*arXiv'26*) **Continual World Models with Historical Distribution Regularization**
+  [[📝 Paper](https://arxiv.org/abs/2612.11736)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal` · `Capability: Forecast` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>A shared neural state-space world model generates observations, evolves latent patient states, and predicts outcomes, with continual parameter integration keeping a distribution over global parameters so later MIMIC-IV batches can be absorbed without the original records. Across five seeds it raises final mortality AUROC from 0.5704 under sequential fine-tuning to 0.5898 and improves schema-shifting completion RMSE from 0.8774 to 0.8488, while separating retention from backward transfer at each checkpoint; gains are task-dependent, clinical forecasting does not improve over fine-tuning, some historical state probes worsen, and no code is linked.</p>
+  </details>
 
 - (*arXiv'26*) **SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models**
   [[📝 Paper](https://arxiv.org/abs/2612.27897)]
@@ -1857,6 +1876,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2512.00306)]
 
 ### Longitudinal EHR and Clinical Trajectories
+
+- (*medRxiv'26*) **HealthFound: a health world model for quantitative reasoning on longitudinal health profiles**
+  [[📝 Paper](https://www.medrxiv.org/content/10.64898/2026.10.03.26364142v3.full)]
+
+- (*arXiv'26*) **Continual World Models with Historical Distribution Regularization**
+  [[📝 Paper](https://arxiv.org/abs/2612.11736)]
 
 - (*arXiv'26*) **When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials**
   [[📝 Paper](https://arxiv.org/abs/2612.22219)]
