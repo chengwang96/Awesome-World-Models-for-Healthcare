@@ -137,7 +137,49 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 > Entries are sorted by year in descending order. See [Scope](#-scope) for inclusion criteria.
 
+### 2027
+
+- (*ICLR'27*) **MedRoAM: Improving Rollout Robustness and Intervention Sensitivity in Medical Language World Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.34548)]
+  **Metadata:** `State: Patient` · `Dynamics: Temporal + Event sequence + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Refines Qwen3-based medical language world models with privileged self-distillation on cached autoregressive histories and pharmacological intervention-response alignment, recursively feeding predicted clinical values into subsequent intervention-conditioned states. Across 4B/8B/14B models it improves full-rollout Stat F1 over continued EHRWorld training by 3.54 points in-distribution and 4.49 points on eICU-CRD Demo, with 14 supervised and seven held-out response probes; recorded interventions and query times remain supplied, probe consistency is not a causal treatment effect, and no code is linked.</p>
+  </details>
+
 ### 2026
+
+- (*arXiv'26*) **DCC-WM: Demasking Causal Construction for Image-Guided Action Planning in Medical Robotics**
+  [[📝 Paper](https://arxiv.org/abs/2612.38998)]
+  **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Spatial/view + Action-conditioned` · `Capability: Simulate + Plan + Control` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Uses a frozen action-conditioned visual–proprioceptive world model for paired preparation-and-execution rollouts and closed-loop replanning. On a single-patient SonoGym ultrasound-navigation task it completes 71/96 episodes (73.96%), while offline physical-phantom GLT tests assess action-target prediction; the ultrasound benchmark uses one CT-derived anatomy, explicit preparation adds only four and three successes on the generic PushT H1/H2 tasks over preparation-free control, and physical closed-loop ultrasound navigation and multi-anatomy validation remain untested.</p>
+  </details>
+
+- (*arXiv'26*) **GP-JEPA: Learning Distributional World Models under Partial Observability with Gaussian Processes**
+  [[📝 Paper](https://arxiv.org/abs/2612.36031)]
+  **Metadata:** `State: Physiology` · `Dynamics: Temporal` · `Capability: Forecast` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns a shared deep-GP encoder and probabilistic latent transition from causally filtered minute-level physiology to predict a distribution over a future 20-minute window. On development-validation partitions of RAPID and VitalDB, latent error falls 9.3% and 7.0% below within-space persistence and heart-rate MSE improves 9.9% and 24.2% over the neural-stack control; other channels are mixed, the model has no multistep or intervention rollout, reserved cases are unevaluated, and no public code is released.</p>
+  </details>
+
+- (*arXiv'26*) **MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning**
+  [[📝 Paper](https://arxiv.org/abs/2612.33778)]
+  **Metadata:** `State: Medical image` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate + Counterfactual + Plan` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns an action-conditioned 3D latent residual generator whose drifting objective borrows same-treatment responses from similar patient histories, producing a follow-up scan in one forward pass and supporting self-forced multi-visit rollouts for treatment scoring. On HCC-TACE-Seg and MU-Glioma-Post it slightly improves tumor MAE over persistence and remains ahead through five visits, while a semi-synthetic benchmark gives the lowest tested planning regret (0.0531) and 58% optimal-action selection; real-data margins are small, the cohorts and regimen sets are limited, observational exchangeability is untestable, and no code is linked.</p>
+  </details>
+
+- (*arXiv'26*) **HistoDelta: Forecasting Serial Histology by Learning Only What Changes**
+  [[📝 Paper](https://arxiv.org/abs/2612.31846)] [[🌐 Project](https://vanlinlin.github.io/HistoDelta/)]
+  **Metadata:** `State: Medical image` · `Dynamics: Spatial/view` · `Capability: Forecast` · `Assets: Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns a depth-conditioned transformer residual on frozen CONCH tokens to forecast the next serial histology section, with 3D prostate-volume pretraining before skin-section fine-tuning. With four skin training patients per draw it reaches a mean test skill score of 0.228 against copy, and it beats copy on six held-out prostate biopsies at 100–300 µm; it predicts patch features rather than images, most skin series contain only two sections, the direct transformer wins with all training patients, clinical utility and change-map localization remain unvalidated, and the project page says code is coming soon.</p>
+  </details>
 
 - (*medRxiv'26*) **HealthFound: a health world model for quantitative reasoning on longitudinal health profiles**
   [[📝 Paper](https://www.medrxiv.org/content/10.64898/2026.10.03.26364142v3.full)]
@@ -1639,6 +1681,15 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Medical Imaging and Radiology
 
+- (*arXiv'26*) **DCC-WM: Demasking Causal Construction for Image-Guided Action Planning in Medical Robotics**
+  [[📝 Paper](https://arxiv.org/abs/2612.38998)]
+
+- (*arXiv'26*) **MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning**
+  [[📝 Paper](https://arxiv.org/abs/2612.33778)]
+
+- (*arXiv'26*) **HistoDelta: Forecasting Serial Histology by Learning Only What Changes**
+  [[📝 Paper](https://arxiv.org/abs/2612.31846)] [[🌐 Project](https://vanlinlin.github.io/HistoDelta/)]
+
 - (*Medical Image Analysis'26*) **QCC-WM: Linking Macro-State Dynamics and Visual Generation via Quotient Causal Construction**
   [[📝 Paper](https://arxiv.org/abs/2611.12353)] [[📝 DOI](https://doi.org/10.1016/j.media.2026.104391)]
 
@@ -1877,6 +1928,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Longitudinal EHR and Clinical Trajectories
 
+- (*ICLR'27*) **MedRoAM: Improving Rollout Robustness and Intervention Sensitivity in Medical Language World Models**
+  [[📝 Paper](https://arxiv.org/abs/2612.34548)]
+
+- (*arXiv'26*) **GP-JEPA: Learning Distributional World Models under Partial Observability with Gaussian Processes**
+  [[📝 Paper](https://arxiv.org/abs/2612.36031)]
+
 - (*medRxiv'26*) **HealthFound: a health world model for quantitative reasoning on longitudinal health profiles**
   [[📝 Paper](https://www.medrxiv.org/content/10.64898/2026.10.03.26364142v3.full)]
 
@@ -2038,6 +2095,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Treatment Planning and Clinical Decision Support
 
+- (*arXiv'26*) **MedDriftWM: One-Step Medical World Models via Multi-Positive Drifting for Treatment Planning**
+  [[📝 Paper](https://arxiv.org/abs/2612.33778)]
+
 - (*arXiv'26*) **SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models**
   [[📝 Paper](https://arxiv.org/abs/2612.27897)]
 
@@ -2180,6 +2240,9 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2510.24654)]
 
 ### Surgical Simulation and Embodied Healthcare
+
+- (*arXiv'26*) **DCC-WM: Demasking Causal Construction for Image-Guided Action Planning in Medical Robotics**
+  [[📝 Paper](https://arxiv.org/abs/2612.38998)]
 
 - (*arXiv'26*) **From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling**
   [[📝 Paper](https://arxiv.org/abs/2611.39936)] [[🌐 Project](https://GenerativeIntelligence-HITSZ.github.io/SurgReact/)]
