@@ -149,6 +149,46 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### 2026
 
+- (*arXiv'26*) **Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space**
+  [[📝 Paper](https://arxiv.org/abs/2612.45361)]
+  **Metadata:** `State: Molecule` · `Dynamics: Temporal + Mechanistic` · `Capability: Forecast + Simulate` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns a universal Hamiltonian flow map that advances atomic positions and momenta at continuous timesteps up to 25 fs, trained on 3.86 million static quantum-mechanical structures by force matching and temporal self-consistency rather than reference trajectories. Across 40 organic molecules, one 25 fs step replaces 50 conventional steps while deviations in conformational populations and transition statistics remain smaller than those between two conventional MLFFs, and the same model simulates capped-Ala15 helix formation and FKBP12–DMSO dissociation without system-specific fine-tuning; explicit long-range interactions and energy-conservation and symplecticity guarantees remain open, and code and weights are only promised.</p>
+  </details>
+
+- (*arXiv'26*) **State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2611.28508)] [[💻 Code](https://github.com/yuxiangwei0808/State-of-Mind)] [[🌐 Weights](https://huggingface.co/stanjsx/Spectator)] [[🌐 Project](https://yuxiangwei0808.github.io/State-of-Mind/)]
+  **Metadata:** `State: Physiology` · `Dynamics: Temporal + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code + Weights + Project`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Spectator encodes 7.5-second and three-minute fMRI histories into fast and slow latent states and learns a linear stimulus-conditioned residual transition, supporting 60-second open-loop rollouts and observation-driven updating. On Algonauts 2025 it reaches fMRI correlation 0.349 and State/Forecast/Updating scores of 5.5%/16.0%/20.3%, transfers to unseen HCP 7T individuals without calibration, and remains stable over five-minute rollouts; the absolute State score remains low, evaluation uses naturalistic-viewing fMRI and frozen linear probes, and no clinical intervention is tested.</p>
+  </details>
+
+- (*Nat Comput Sci'26*) **Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP**
+  [[📝 Paper](https://doi.org/10.1038/s43588-026-01102-w)] [[💻 Code](https://github.com/daifengwanglab/CellTRIP)] [[🌐 Weights](https://doi.org/10.5281/zenodo.23878893)]
+  **Metadata:** `State: Cell` · `Dynamics: Temporal + Spatial/view + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code + Weights`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Models each cell as an agent with position and velocity in a learned environment, using a self-attention PPO policy to update actions and reward-shaped transitions to reconstruct target modalities and support gene- and cell-level perturbations. It evaluates simulated developmental trajectories, mouse-cortex spatial imputation, cancer-cell drug-response changes and Drosophila spatiotemporal development, with code and pretrained models released; simulation time is a learned coordinate rather than measured physical time, lineage is inferred from sparse snapshots, and gene prioritization remains computational without prospective wet-lab validation.</p>
+  </details>
+
+- (*bioRxiv'26*) **Devo: A spatiotemporal world model of cell state across development and disease**
+  [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1)] [[💻 Code](https://github.com/siyuh/Devo)]
+  **Metadata:** `State: Cell` · `Dynamics: Temporal + Spatial/view + Action-conditioned` · `Capability: Forecast + Simulate` · `Assets: Code`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Learns conditional flow-matching transitions between optimally transported single-cell snapshots under developmental time, perturbation and spatial-neighborhood conditions, then feeds each generated population back for long-horizon rollouts. Trained on 1.76 million embryonic cells, it preserves most one-step accuracy through 18 transitions and evaluates held-out stages, untested morphogen combinations, knockout-stage pairs and disease progression; each biological system is fitted separately, optimal-transport pairings do not observe true same-cell trajectories, sister fates remain unresolved, and intervention predictions lack prospective wet-lab validation.</p>
+  </details>
+
+- (*arXiv'26*) **MR-World: An Evidence Dynamics World Model for Active Multi-Task MRI Understanding**
+  [[📝 Paper](https://arxiv.org/abs/2612.19482)]
+  **Metadata:** `State: Medical image` · `Dynamics: Spatial/view + Action-conditioned` · `Capability: Forecast + Simulate + Plan` · `Assets: Paper only`
+  <details>
+  <summary>Why it qualifies</summary>
+  <p>Encodes acquired MRI contrast subsets into a four-token Belief state and learns an action-conditioned residual transformer with shared-subset targets and chained imagined intermediates to predict evidence after another contrast; realized acquisitions re-ground the state and task values guide finite-horizon selection. On BraTS-GLI and external BraTS-MEN its policies achieve budget-average Dice of 0.892/0.681, and on MR-RATE one-step dynamics reduces weighted-BCE regret by 17.6% under a common readout; evaluation is retrospective, external MEN uses one fit, scan-time savings and report factuality are not prospectively established, and source code is only promised.</p>
+  </details>
+
 - (*arXiv'26*) **DCC-WM: Demasking Causal Construction for Image-Guided Action Planning in Medical Robotics**
   [[📝 Paper](https://arxiv.org/abs/2612.38998)]
   **Metadata:** `State: Procedure/Robot` · `Dynamics: Temporal + Spatial/view + Action-conditioned` · `Capability: Simulate + Plan + Control` · `Assets: Paper only`
@@ -1681,6 +1721,12 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
 
 ### Medical Imaging and Radiology
 
+- (*arXiv'26*) **State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics**
+  [[📝 Paper](https://arxiv.org/abs/2611.28508)] [[💻 Code](https://github.com/yuxiangwei0808/State-of-Mind)] [[🌐 Weights](https://huggingface.co/stanjsx/Spectator)] [[🌐 Project](https://yuxiangwei0808.github.io/State-of-Mind/)]
+
+- (*arXiv'26*) **MR-World: An Evidence Dynamics World Model for Active Multi-Task MRI Understanding**
+  [[📝 Paper](https://arxiv.org/abs/2612.19482)]
+
 - (*arXiv'26*) **DCC-WM: Demasking Causal Construction for Image-Guided Action Planning in Medical Robotics**
   [[📝 Paper](https://arxiv.org/abs/2612.38998)]
 
@@ -1820,6 +1866,15 @@ Editorial reviews of papers added to the catalog in each month, with evidence ra
   [[📝 Paper](https://arxiv.org/abs/2406.13165)]
 
 ### Computational Biology and Cellular Dynamics
+
+- (*arXiv'26*) **Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space**
+  [[📝 Paper](https://arxiv.org/abs/2612.45361)]
+
+- (*Nat Comput Sci'26*) **Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP**
+  [[📝 Paper](https://doi.org/10.1038/s43588-026-01102-w)] [[💻 Code](https://github.com/daifengwanglab/CellTRIP)] [[🌐 Weights](https://doi.org/10.5281/zenodo.23878893)]
+
+- (*bioRxiv'26*) **Devo: A spatiotemporal world model of cell state across development and disease**
+  [[📝 Paper](https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1)] [[💻 Code](https://github.com/siyuh/Devo)]
 
 - (*arXiv'26*) **LQ-Molecule: Modeling all-atom biomolecular dynamics**
   [[📝 Paper](https://arxiv.org/abs/2612.11317)] [[💻 Code](https://github.com/LingQiong-AI-Lab/LQ-Molecule)] [[🌐 Weights](https://huggingface.co/LingQiongAILab/LQ-Molecule)]
